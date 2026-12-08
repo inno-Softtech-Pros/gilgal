@@ -15,6 +15,12 @@ const FEATURE_HEADER = {
 
 /* ---------- Image paths (put these files in /public/images) ---------- */
 const IMG = "/images/about";
+const APP_IMG = "/images/ocl-app";
+
+// OurChurchLink app store pages
+const APP_STORE_URL = "https://apps.apple.com/us/app/our-churchlink/id6754268856";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ourchurchlink";
+
 
 const PASTOR_PARAGRAPHS = [
   "Our Senior Pastor has been faithfully serving the Lord for over 25 years, with more than two decades dedicated to Gilgal AG Church. Since 2006 he has led our English Worship service, guiding the congregation with a heart committed to God's Word — alongside his wife, Gladsy, and their twin daughters, Liza and Annie.",
@@ -182,6 +188,57 @@ export default function About() {
           <div className="about-media__placeholder" />
           <div className="about-media__placeholder" />
         </div>*/}
+      </section>
+
+            {/* OurChurchLink App Promotion */}
+      <section className="about-app">
+        <div className="about-app__inner">
+          <div className="about-app__text">
+            <p className="about-app__eyebrow">GILGAL AG CHURCH PRESENTS</p>
+
+            <h2 className="about-app__title">
+              Experience faith at your fingertips: Introducing
+              <span> OurChurchLink App!</span>
+            </h2>
+
+            <p className="about-app__copy">
+              Stay spiritually anchored wherever life takes you. Experience
+              uninterrupted connection to Gilgal AG: stream live services with
+              real-time prayer chat, receive dawn devotion, also access pastor
+              sermon notes offline anytime.
+            </p>
+
+            <div className="about-app__download">
+              <strong>DOWNLOAD NOW</strong>
+
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Download on the App Store"
+              >
+                <img src={`${APP_IMG}/app-store.png`} alt="" />
+              </a>
+
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Get it on Google Play"
+              >
+                <img src={`${APP_IMG}/google-play.png`} alt="" />
+              </a>
+            </div>
+          </div>
+
+          <div className="about-app__phone">
+            <img
+              src={`${APP_IMG}/app-phone.png`}
+              alt="OurChurchLink app"
+              loading="lazy"
+            />
+          </div>
+        </div>
       </section>
 
       {/* Our Belief */}

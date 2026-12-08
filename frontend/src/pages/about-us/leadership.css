@@ -50,12 +50,13 @@
 
 /* Grey circle shows when a member has no photo yet */
 .leader-card__avatar {
-  width: clamp(80px, 18vw, 200px);
+  width: clamp(90px, 16vw, 200px);
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
   background: hsl(9, 4%, 69%);
   border: 1px solid hsla(234, 40%, 24%, 0.15);
+  flex-shrink: 0;
 }
 
 .leader-card__avatar img {
@@ -69,7 +70,7 @@
 .leader-card__name {
   margin: clamp(12px, 1.6vw, 20px) 0 4px;
   color: var(--l-name);
-  font-size: clamp(14px, 1.7vw, 22px);
+  font-size: clamp(14px, 1.6vw, 22px);
   font-weight: 700;
 }
 
@@ -77,6 +78,7 @@
   margin: 0;
   color: var(--l-gold);
   font-size: clamp(11px, 1.2vw, 16px);
+  line-height: 1.4;
 }
 
 /* ---------- Our Leadership band ---------- */
@@ -108,13 +110,13 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   .leadership__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .leader-card__avatar {
-    width: clamp(110px, 34vw, 190px);
+    width: clamp(110px, 30vw, 190px);
   }
 
   .leader-card__name {

@@ -14,13 +14,21 @@ const FEATURE_HEADER = {
 const IMG = "/images/about";
 const PHOTOS = "/images/about/leadership";
 
+// Replace each "Name Here" with the real person's name.
+// Photo options (all optional, only used when `photo` is set):
+//   photo:    file name placed in /images/about/leadership
+//   position: which part of the photo to keep centered, e.g. "46% 21%"
+//   zoom:     1 = normal, 1.2 = zoom in a little
 const TEAM = [
-  { name: "Rev. Denny Sam", role: "President & Pastor", photo: "denny-sam.jpg" },
-  { name: "Philip C. Varghese", role: "Secretary" },
-  { name: "Biju Sam", role: "Treasurer" },
-  { name: "Bincy Philip", role: "Sunday School Director" },
-  { name: "Joel George", role: "Youth Director", photo: "joel-george.jpg" },
-  { name: "Jessy Yeshudas", role: "Sister's Fellowship Coordinator" }
+  { name: "Terrin & Jocelyn", role: "Youth Ministry Leader", photo: "terrin-jocelyn.jpg", position: "52% center" },
+  { name: "Gladsy Denny", role: "Women's Ministry Leader", photo: "gladsy-denny.jpg", position: "46% 21%", zoom: 1.15 },
+  { name: "Name Here", role: "Children's Ministry Leader" },
+  { name: "Philips Mathew", role: "Worship Ministry Leader", photo:"philips-mathew.jpg", position: "center left", zoom: 1.2 },
+  { name: "Sis Aji G Kurien", role: "Prayer Ministry Coordinator",photo: "aji_kurien.jpg", position: "center top" },
+  { name: "Name Here", role: "Media Ministry Leader" },
+  { name: "Name Here", role: "Hospitality Ministry Leader" },
+  { name: "Name Here", role: "Facilities Ministry Leader" },
+  { name: "Ms. Linette John", role: "Counselling Team Leader" },
 ];
 
 export default function Leadership() {
@@ -42,9 +50,21 @@ export default function Leadership() {
         <h2 className="leadership__heading">Meet our Leadership Team</h2>
 
         <div className="leadership__grid">
-          {TEAM.map(({ name, role, photo }) => (
-            <article key={name} className="leader-card">
-              <div className="leader-card__avatar">{photo && <img src={`${PHOTOS}/${photo}`} alt={name} loading="lazy" />}</div>
+          {TEAM.map(({ name, role, photo, position, zoom }, i) => (
+            <article key={`${role}-${i}`} className="leader-card">
+              <div className="leader-card__avatar">
+                {photo && (
+                  <img
+                    src={`${PHOTOS}/${photo}`}
+                    alt={name}
+                    loading="lazy"
+                    style={{
+                      objectPosition: position,
+                      transform: zoom ? `scale(${zoom})` : undefined,
+                    }}
+                  />
+                )}
+              </div>
               <h3 className="leader-card__name">{name}</h3>
               <p className="leader-card__role">{role}</p>
             </article>

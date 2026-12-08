@@ -1,4 +1,6 @@
+
 /* frontend/src/components/layout/layout.css */
+
 .layout {
   width: 100%;
   min-height: 100vh;
@@ -9,8 +11,8 @@
   overflow-x: hidden;
 }
 
-.layout>.hd-main,
-.layout>.ft-main {
+.layout > .hd-main,
+.layout > .ft-main {
   width: 100%;
   flex-shrink: 0;
 }
@@ -24,7 +26,7 @@
   overflow-wrap: anywhere;
 }
 
-.layout-content>* {
+.layout-content > * {
   width: 100%;
   min-width: 0;
 }
@@ -34,12 +36,44 @@
   min-width: 0;
 }
 
-.layout-content>.feature-page {
+.layout-content > .feature-page {
   flex: 1;
+}
+
+/* Pages with their own full-screen hero:
+   About Us, Our Journey, Gallery and Contact */
+
+.layout:has(.about-hero, .gallery-hero, .contact-hero) > .hd-main {
+  height: 0;
+  overflow: visible;
+  background: none;
+  z-index: 20;
+}
+
+.layout:has(.about-hero, .gallery-hero, .contact-hero) > .hd-main .hd-container {
+  height: 0;
+}
+
+/* Soft dark gradient behind navigation for readability */
+
+.layout:has(.about-hero, .gallery-hero, .contact-hero) > .hd-main .hd-overlay {
+  inset: 0 0 auto 0;
+  height: 150px;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 18, 42, 0.6) 0%,
+    rgba(6, 18, 42, 0) 100%
+  );
+  pointer-events: none;
 }
 
 @media (max-width: 760px) {
   .layout {
     min-height: 100dvh;
+  }
+
+  .layout:has(.about-hero, .gallery-hero, .contact-hero) > .hd-main {
+    height: 0;
   }
 }

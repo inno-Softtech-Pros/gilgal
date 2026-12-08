@@ -8,7 +8,7 @@ import "./header.css";
 // [label, path, optional dropdown items]
 const LINKS = [
   ["Home", "/home"],
-  ["About Us", "/about-us", [["Our Journey", "/about-us/journey"]]],
+  ["About Us", "/about-us", [["Our Journey", "/about-us/journey"], ["Leadership", "/about-us/leadership"]]],
   ["Events", "/events"],
   ["Media", "/media"],
   ["Gallery", "/gallery"],

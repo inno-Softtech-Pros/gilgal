@@ -13,13 +13,17 @@ const FEATURE_HEADER = {
 
 /* ---------- Image paths (put these files in /public/images) ---------- */
 const IMG = {
-  intro1: "/images/home/intro-1.png",
-  intro2: "/images/about/bible.jpg",
-  pastor: "/images/heroes/about-us-hero.jpg",
+  intro1: "/images/intro-1.jpg",
+  intro2: "/images/intro-2.jpg",
+  pastor: "/images/pastor.jpg",
   phone: "/images/ocl-app/app-phone.png",
   appStore: "/images/ocl-app/app-store.png",
-  playStore: "/images/ocl-app/google-play.png"
+  playStore: "/images/ocl-app/google-play.png",
 };
+
+// OurChurchLink app store pages
+const APP_STORE_URL = "https://apps.apple.com/us/app/our-churchlink/id6754268856";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ourchurchlink";
 
 /* ---------- Static data ---------- */
 const INFO = [
