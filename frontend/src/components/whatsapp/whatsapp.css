@@ -1,0 +1,87 @@
+/* frontend/src/components/whatsapp/whatsapp.css */
+.wa-button {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 900; /* above page content, below the video popup on the Media page */
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 58px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-family: "Quicksand", "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, gap 0.2s ease;
+}
+
+.wa-button:hover,
+.wa-button:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+  gap: 10px;
+}
+
+.wa-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.wa-icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+/* The text slides out on hover (desktop). On touch screens only the icon shows. */
+.wa-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 0.25s ease, opacity 0.2s ease;
+}
+
+.wa-button:hover .wa-label,
+.wa-button:focus-visible .wa-label {
+  max-width: 120px;
+  opacity: 1;
+}
+
+/* Soft pulse ring to draw the eye */
+.wa-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid #25d366;
+  animation: wa-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes wa-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-button,
+  .wa-label { transition: none; }
+  .wa-button::after { animation: none; display: none; }
+}
+
+@media (max-width: 600px) {
+  .wa-button {
+    right: 16px;
+    bottom: 16px;
+    height: 54px;
+    padding: 0 13px;
+  }
+
+  .wa-label { display: none; }
+}

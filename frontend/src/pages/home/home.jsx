@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import WhatsAppButton from "../../components/whatsapp/whatsapp";
 import intro1 from "../../assets/home/intro1.png";
 import "./home.css";
+
+import VideoCard from "./videoCard";
+import { useLatestSermons, useLiveStream } from "../../hooks/useVideos";
 
 /* ---------- Image paths (put these files in /public/images) ---------- */
 const IMG = {
@@ -62,7 +66,7 @@ const EXPECT = [
 ];
 
 // Add a youtubeId to show a video, leave it empty for a placeholder card
-const SERMONS = [{ youtubeId: "" }, { youtubeId: "" }, { youtubeId: "" }];
+// const SERMONS = [{ youtubeId: "" }, { youtubeId: "" }, { youtubeId: "" }];
 
 const EVENTS = [
   {
@@ -168,6 +172,11 @@ const pad = (n) => String(n).padStart(2, "0");
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const time = useCountdown();
+  const live = useLiveStream();
+const { sermons, status } = useLatestSermons(4);
+
+// A live stream comes first, then the newest sermons, three cards in total
+const videos = [...(live ? [live] : []), ...sermons.filter((s) => s.id !== live?.id)].slice(0, 3);
 
   return (
     <div className="home">
@@ -329,6 +338,25 @@ export default function Home() {
       </section>
 
       {/* ===== Sermons ===== */}
+<section className="section">
+  <Reveal as="h2" className="section__title">Watch our latest Sermons</Reveal>
+
+  {status === "error" && !live && (
+    <p className="home-sermons__message">Sermons are unavailable right now. Please check back soon.</p>
+  )}
+
+  <div className="grid grid--3">
+    {status === "loading" && videos.length === 0
+      ? [0, 1, 2].map((i) => <div key={i} className="vc-skeleton" />)
+      : videos.map((v, i) => (
+          <Reveal key={v.id} delay={i * 120}>
+            <VideoCard video={v} />
+          </Reveal>
+        ))}
+  </div>
+</section>
+
+      {/* ===== Sermons =====
       <section className="section">
         <Reveal as="h2" className="section__title">Watch our latest Sermons</Reveal>
         <div className="grid grid--3">
@@ -345,7 +373,7 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
-      </section>
+      </section> */}
 
       {/* ===== Countdown ===== */}
       <section className="section countdown">
@@ -393,7 +421,7 @@ export default function Home() {
           ))}
         </div>
       </section>
-
+<WhatsAppButton />
       
     </div>
   );

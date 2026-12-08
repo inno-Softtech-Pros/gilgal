@@ -1,0 +1,159 @@
+/* frontend/src/pages/home/videoCard.css */
+.vc {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  color: #17306b;
+  box-shadow: 0 6px 20px rgba(23, 48, 107, 0.1);
+}
+
+.vc--live {
+  box-shadow: 0 0 0 2px #e5252f, 0 10px 28px rgba(229, 37, 47, 0.25);
+}
+
+.vc__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #b5afaf;
+}
+
+.vc__thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.vc__thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vc__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.vc__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  transition: transform 0.2s ease;
+}
+
+.vc__thumb:hover .vc__play {
+  transform: scale(1.1);
+}
+
+.vc__duration {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* LIVE tag */
+.vc__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e5252f;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.vc__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  animation: vc-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes vc-blink {
+  50% { opacity: 0.3; }
+}
+
+.vc__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 18px;
+}
+
+.vc__info h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.vc__info small {
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.vc--live .vc__info small {
+  color: #e5252f;
+  opacity: 1;
+}
+
+/* Loading placeholder + message used by the section on the home page */
+.vc-skeleton {
+  aspect-ratio: 16 / 11;
+  border-radius: 16px;
+  background: #e6e9f0;
+  animation: vc-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes vc-pulse {
+  50% { opacity: 0.55; }
+}
+
+.home-sermons__message {
+  text-align: center;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vc__dot,
+  .vc-skeleton { animation: none; }
+  .vc__play { transition: none; }
+}
