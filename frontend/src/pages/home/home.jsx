@@ -1,6 +1,7 @@
 // frontend/src/pages/home/home.jsx
 import { useEffect, useRef, useState } from "react";
 import { useOutletContext } from "react-router-dom";
+// import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import apiClient from "../../config/axios";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
 import "./home.css";
@@ -162,30 +163,32 @@ const pad = (n) => String(n).padStart(2, "0");
 
 function HomeBannerContent() {
   return (
-    <section className="ocl-app">
-      <Reveal className="ocl-app__text">
-        <h2>
-          Experience faith at your fingertips: Introducing <em>OurChurchLink App!</em>
-        </h2>
-        <p>
-          Stay spiritually anchored wherever life takes you. Experience uninterrupted connection to Gilgal AG: stream live services with
-          real-time prayer chat, receive dawn devotion, also access pastor sermon notes offline anytime.
-        </p>
-        <div className="ocl-app__download">
-          <span>DOWNLOAD NOW</span>
-          <a href="#" aria-label="Download on the App Store">
-            <img src={IMG.appStore} alt="App Store" />
-          </a>
-          <a href="#" aria-label="Get it on Google Play">
-            <img src={IMG.playStore} alt="Google Play" />
-          </a>
-        </div>
-      </Reveal>
-      <Reveal className="ocl-app__phone" delay={150}>
-        <div className="ocl-app__circle">
-          <img src={IMG.phone} alt="OurChurchLink app preview" />
-        </div>
-      </Reveal>
+    <section className="home-banner-content">
+      <div className="ocl-app">
+        <Reveal className="ocl-app__text">
+          <h2>
+            Experience faith at your fingertips: Introducing <em>OurChurchLink App!</em>
+          </h2>
+          <p>
+            Stay spiritually anchored wherever life takes you. Experience uninterrupted connection to Gilgal AG: stream live services with
+            real-time prayer chat, receive dawn devotion, also access pastor sermon notes offline anytime.
+          </p>
+          <div className="ocl-app__download">
+            <span>DOWNLOAD NOW</span>
+            <a href="#" aria-label="Download on the App Store">
+              <img src={IMG.appStore} alt="App Store" />
+            </a>
+            <a href="#" aria-label="Get it on Google Play">
+              <img src={IMG.playStore} alt="Google Play" />
+            </a>
+          </div>
+        </Reveal>
+        <Reveal className="ocl-app__phone" delay={150}>
+          <div className="ocl-app__circle">
+            <img src={IMG.phone} alt="OurChurchLink app preview" />
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }

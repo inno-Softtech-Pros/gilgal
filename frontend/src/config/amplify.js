@@ -1,4 +1,6 @@
 // frontend/src/config/amplify.js
+
+// TODO: Verify if this file is needed anymore.
 import { Amplify } from "aws-amplify";
 
 Amplify.configure({

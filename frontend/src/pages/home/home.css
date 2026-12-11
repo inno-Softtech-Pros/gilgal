@@ -558,14 +558,26 @@
 }
 
 /* ---------- App promo ---------- */
-.ocl-app {
+.home-banner-content {
   max-width: 1100px;
+  height: 25em;
   margin: 0 auto;
   padding: 4rem 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.ocl-app {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
   gap: 2rem;
   align-items: center;
+}
+
+/* App Text */
+.ocl-app__text {
+  position: relative;
+  display: grid;
 }
 
 .ocl-app__text h2 {
@@ -577,7 +589,7 @@
 
 .ocl-app__text h2 em {
   font-style: normal;
-  color: #d9830f;
+  color: hsl(34, 87%, 45%);
 }
 
 .ocl-app__download {
@@ -602,6 +614,7 @@
   transform: translateY(-3px);
 }
 
+/* App Image */
 .ocl-app__phone {
   position: relative;
   display: grid;
@@ -617,8 +630,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  border: 16px solid #f6d77d;
-  background: #f5faff;
+  border: 16px solid hsl(45, 87%, 73%);
+  background: hsl(210, 100%, 98%);
 }
 
 .ocl-app__circle img {

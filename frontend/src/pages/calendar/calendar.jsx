@@ -1,7 +1,8 @@
 // frontend/src/pages/calendar/calendar.jsx
 import { useEffect, useMemo, useState } from "react";
+import { RRule } from "rrule";
 import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
-import apiClient from "../../config/axios";
+import { publicApiClient, isCancel } from "../../config/axios";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
 import "./calendar.css";
 
@@ -23,21 +24,110 @@ const TONES = [
   { name: "yellow", color: "hsl(45, 62%, 59%)" }
 ];
 
-const transformEvent = (event, index) => {
-  const [year, month, day] = event.date.split("-").map(Number);
+// Window used for unbounded recurring series (no occurrenceCount),
+// matching the admin panel's own expansion window.
+const WINDOW_MONTHS_BACK = 12;
+const WINDOW_MONTHS_AHEAD = 12;
+
+const DAY_CODE_TO_RRULE = {
+  MO: RRule.MO,
+  TU: RRule.TU,
+  WE: RRule.WE,
+  TH: RRule.TH,
+  FR: RRule.FR,
+  SA: RRule.SA,
+  SU: RRule.SU
+};
+
+const toDateStr = (date) => date.toISOString().split("T")[0];
+
+// ─── Recurrence expansion ───────────────────────────────────────────────────
+// Expands one raw backend event into one or more dated occurrences.
+// Non-recurring events produce a single occurrence at their stored date.
+// Recurring events are expanded via RRule using their days/occurrenceCount/
+// interval, then CANCELLED occurrences are dropped and MODIFIED occurrences
+// (including rescheduledDate) have their overrides merged in — mirroring
+// the admin panel's own exception handling exactly.
+const expandEvent = (event, windowStart, windowEnd) => {
+  if (!event.recurring) {
+    return [{ ...event, occurrenceDate: event.date, isCancelled: false }];
+  }
+
+  const anchor = new Date(`${event.date}T00:00:00Z`);
+  const occurrenceCount = event.occurrenceCount;
+  const hasFixedCount = Number.isInteger(occurrenceCount) && occurrenceCount > 0;
+  const days = Array.isArray(event.days) && event.days.length > 0 ? event.days : null;
+  const byweekday = days ? days.map((d) => DAY_CODE_TO_RRULE[d]).filter(Boolean) : null;
+  const totalCount = hasFixedCount ? occurrenceCount * (byweekday ? byweekday.length : 1) : null;
+  const interval = event.interval || 1;
+
+  const rule = hasFixedCount
+    ? new RRule({
+        freq: RRule.WEEKLY,
+        dtstart: anchor,
+        count: totalCount,
+        interval,
+        ...(byweekday && { byweekday })
+      })
+    : new RRule({
+        freq: RRule.WEEKLY,
+        dtstart: anchor,
+        until: windowEnd,
+        interval,
+        ...(byweekday && { byweekday })
+      });
+
+  const occurrenceDates = hasFixedCount ? rule.all() : rule.between(windowStart, windowEnd, true);
+
+  return occurrenceDates.map((occDate) => {
+    const dateStr = toDateStr(occDate);
+    const isCancelled = event.exceptions?.some((ex) => ex.date === dateStr && ex.type === "CANCELLED") || false;
+    const modified = event.exceptions?.find((ex) => ex.date === dateStr && ex.type === "MODIFIED");
+    const overrides = modified?.overrides || {};
+
+    return {
+      ...event,
+      ...overrides,
+      occurrenceDate: overrides.rescheduledDate || dateStr,
+      isCancelled
+    };
+  });
+};
+
+const expandAllEvents = (events) => {
+  const now = new Date();
+  const windowStart = new Date(now);
+  windowStart.setMonth(now.getMonth() - WINDOW_MONTHS_BACK);
+  const windowEnd = new Date(now);
+  windowEnd.setMonth(now.getMonth() + WINDOW_MONTHS_AHEAD);
+
+  const expanded = [];
+  events.forEach((event) => {
+    try {
+      expanded.push(...expandEvent(event, windowStart, windowEnd));
+    } catch (err) {
+      console.error("Error expanding event:", event.title, err);
+    }
+  });
+
+  return expanded.filter((occurrence) => !occurrence.isCancelled);
+};
+
+const transformOccurrence = (occurrence, index) => {
+  const [year, month, day] = occurrence.occurrenceDate.split("-").map(Number);
   return {
-    ...event,
+    ...occurrence,
     day,
     month: month - 1,
     year,
-    time: event.timings,
+    time: occurrence.timings,
     tone: TONES[index % TONES.length].name,
     color: TONES[index % TONES.length].color
   };
 };
 
 const getEventTimestamp = (event) => {
-  const startTime = event.time.match(/(\d+)\s*(AM|PM)/i);
+  const startTime = event.time?.match(/(\d+)\s*(AM|PM)/i);
   let hours = startTime ? Number(startTime[1]) : 0;
   const period = startTime?.[2]?.toUpperCase();
   if (period === "PM" && hours !== 12) hours += 12;
@@ -56,34 +146,38 @@ export default function Events() {
   const [visibleCount, setVisibleCount] = useState(3);
   const [selectedDate, setSelectedDate] = useState(null);
   const [dateFilterActive, setDateFilterActive] = useState(false);
+  const [nowTimestamp, setNowTimestamp] = useState(() => Date.now());
 
   const year = view.getFullYear();
   const month = view.getMonth();
 
+  // Single fetch on mount — the backend returns the full raw event set,
+  // unfiltered, so recurrence expansion and month navigation are both
+  // handled client-side with no further network calls.
   useEffect(() => {
+    const controller = new AbortController();
+
     const fetchEvents = async () => {
       setLoading(true);
       setError(null);
       try {
-        const startDate = `${year}-${String(month + 1).padStart(2, "0")}-01`;
-        const lastDay = new Date(year, month + 1, 0).getDate();
-        const endDate = `${year}-${String(month + 1).padStart(2, "0")}-${lastDay}`;
-
-        const res = await apiClient.get("/calendar", {
-          params: { startDate, endDate, status: "scheduled" }
-        });
-        if (!res.data.success) throw new Error("Failed to fetch events");
-        setEvents(res.data.events.map(transformEvent));
+        const res = await publicApiClient.get("/public/calendar", { signal: controller.signal });
+        const data = res.data;
+        const rawEvents = data.events || [];
+        const expanded = expandAllEvents(rawEvents).map(transformOccurrence);
+        setEvents(expanded);
+        setNowTimestamp(Date.now());
       } catch (err) {
-        setError(err.message);
+        if (!isCancel(err)) setError(err.message);
       } finally {
         setLoading(false);
       }
     };
-    fetchEvents();
-  }, [year, month]);
 
-  
+    fetchEvents();
+    return () => controller.abort();
+  }, []);
+
   const grid = useMemo(() => {
     const first = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -99,9 +193,10 @@ export default function Events() {
 
   const sortedEvents = useMemo(() => [...events].sort((a, b) => getEventTimestamp(a) - getEventTimestamp(b)), [events]);
 
-  const upcomingEvents = sortedEvents.filter((event) =>
-    `${event.title} ${event.description}`.toLowerCase().includes(query.trim().toLowerCase())
-  );
+  const upcomingEvents = sortedEvents.filter((event) => {
+    const matchesQuery = `${event.title} ${event.description}`.toLowerCase().includes(query.trim().toLowerCase());
+    return matchesQuery && getEventTimestamp(event) >= nowTimestamp - 24 * 60 * 60 * 1000;
+  });
 
   const drawerEvents =
     dateFilterActive && selectedDate
@@ -150,7 +245,7 @@ export default function Events() {
 
       <div className="events-feature-list" aria-label="Upcoming events">
         {upcomingEvents.slice(0, visibleCount).map((event) => (
-          <article className="events-feature-card" key={`${event.day}-${event.title}`}>
+          <article className="events-feature-card" key={`${event.id}-${event.occurrenceDate}`}>
             <div className="events-feature-image" />
             <div className="events-feature-body">
               <p className="events-meta">
@@ -158,12 +253,12 @@ export default function Events() {
               </p>
               <h2>{event.title}</h2>
               <p>{event.description}</p>
-              <div className="events-actions">
+              {/* <div className="events-actions">
                 <button type="button">Register</button>
                 <button type="button" className="volunteer">
                   Volunteer with us
                 </button>
-              </div>
+              </div> */}
             </div>
           </article>
         ))}
@@ -197,11 +292,14 @@ export default function Events() {
         <div className="events-calendar-grid events-days">
           {grid.map((cell, index) => {
             const normalizedCell = new Date(cell.year, cell.month, cell.day);
-            const dayEvents = events.filter((event) =>
-              event.day === normalizedCell.getDate() &&
-              event.month === normalizedCell.getMonth() &&
-              event.year === normalizedCell.getFullYear()
-            ).slice(0, 3);
+            const dayEvents = events
+              .filter(
+                (event) =>
+                  event.day === normalizedCell.getDate() &&
+                  event.month === normalizedCell.getMonth() &&
+                  event.year === normalizedCell.getFullYear()
+              )
+              .slice(0, 3);
 
             return (
               <button
@@ -246,7 +344,7 @@ export default function Events() {
 
             <div className="events-drawer-list">
               {drawerEvents.map((event) => (
-                <article className={`events-drawer-item ${event.tone}`} key={`${event.year}-${event.month}-${event.day}-${event.title}`}>
+                <article className={`events-drawer-item ${event.tone}`} key={`${event.id}-${event.occurrenceDate}`}>
                   <div className="events-date-block">
                     <span>{MONTHS[event.month].slice(0, 3).toUpperCase()}</span>
                     <strong>{event.day}</strong>

@@ -16,7 +16,7 @@ export default function Layout() {
       <Header {...header} />
       <Banner key={location.pathname}>{banner}</Banner>
 
-      <main className="layout-content">
+      <main className="layout-section">
         <Outlet context={{ setHeader, setBanner }} />
       </main>
 
