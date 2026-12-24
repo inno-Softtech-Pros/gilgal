@@ -1,6 +1,5 @@
 // frontend/src/pages/about-us/leadership.jsx
 import { useEffect } from "react";
-// import apiClient from "../../config/axios";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
 import "./leadership.css";
 

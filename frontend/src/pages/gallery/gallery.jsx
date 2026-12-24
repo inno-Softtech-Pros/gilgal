@@ -1,7 +1,6 @@
 // frontend/src/pages/gallery/gallery.jsx
 import { useEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
-// import apiClient from "../../config/axios";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
 import EventsGallery, { EVENTS, PhotoMasonry, PhotoMosaic, eventPhotos } from "./eventsGallery";
 import "./gallery.css";

@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { BookOpen, BookPlus, ChevronDown, Heart, Waves } from "lucide-react";
-// import apiClient from "../../config/axios";
 import { Cheer, Diversity, GrowthGroup, HandsPraying, Prayer } from "../../components/customIcons";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
 import "./about.css";

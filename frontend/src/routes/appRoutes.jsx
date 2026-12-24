@@ -1,11 +1,11 @@
 // frontend/src/routes/appRoutes.jsx
 import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "../components/layout/layout";
-import ProtectedRoute from "./protectedRoute";
 
 import Home from "../pages/home/home";
 import Events from "../pages/calendar/calendar";
 import Media from "../pages/media/media";
+
 import Blogs from "../pages/blogs/blogs";
 import BlogView from "../pages/blogs/view/blogView";
 
@@ -27,6 +27,8 @@ export default function AppRoutes() {
         <Route path="/home" element={<Home />} />
         <Route path="/events" element={<Events />} />
         <Route path="/media" element={<Media />} />
+
+        {/* Blogs */}
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/blogs/:id" element={<BlogView />} />
 
@@ -42,15 +44,6 @@ export default function AppRoutes() {
       </Route>
 
       <Route path="/contact-us" element={<ComingSoon />} />
-
-      <Route
-        path="/donations"
-        element={
-          <ProtectedRoute>
-            <ComingSoon />
-          </ProtectedRoute>
-        }
-      />
 
       <Route path="/coming-soon" element={<ComingSoon />} />
       <Route path="*" element={<NotFound />} />

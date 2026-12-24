@@ -1,6 +1,5 @@
 // frontend/src/pages/media/media.jsx
 import { useEffect, useRef, useState } from "react";
-// import apiClient from "../../config/axios";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
 import "./media.css";
 

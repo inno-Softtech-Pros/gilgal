@@ -1,6 +1,5 @@
 // frontend/src/pages/about-us/journey.jsx
 import { useEffect } from "react";
-// import apiClient from "../../config/axios";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
 import "./journey.css";
 

@@ -195,24 +195,6 @@
 }
 
 /* ---------- Buttons / top bar ---------- */
-.hd-give-button {
-  margin-left: 3px;
-  padding: 9px 16px;
-  border-radius: 100px;
-  background: hsl(42, 81%, 54%);
-  color: hsl(219, 70%, 21%);
-  font-size: 13px;
-  font-weight: 800;
-  text-decoration: none;
-  box-shadow: 0 7px 20px hsla(42, 81%, 54%, 0.24);
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.hd-give-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px hsla(42, 81%, 54%, 0.36);
-}
-
 .hd-topbar {
   position: absolute;
   top: 20px;
@@ -221,62 +203,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.hd-signin-button {
-  padding: 9px 18px;
-  border: 1px solid hsla(0, 0%, 100%, 0.18);
-  border-radius: 100px;
-  background: hsla(216, 72%, 11%, 0.46);
-  color: hsla(0, 0%, 100%, 0.82);
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 12px 40px hsla(219, 74%, 6%, 0.18);
-  transition: color .2s ease, background .2s ease;
-}
-
-.hd-signin-button:hover {
-  color: hsl(0, 0%, 100%);
-  background: hsla(0, 0%, 100%, 0.12);
-}
-
-.hd-auth {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 14px 6px 10px;
-  border: 1px solid hsla(0, 0%, 100%, 0.18);
-  border-radius: 100px;
-  background: hsla(216, 72%, 11%, 0.46);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 12px 40px hsla(219, 74%, 6%, 0.18);
-}
-
-.hd-user-name {
-  color: hsla(0, 0%, 100%, 0.82);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.hd-signout-button {
-  padding: 6px 14px;
-  border: 0;
-  border-radius: 100px;
-  background: hsla(0, 0%, 100%, 0.12);
-  color: hsla(0, 0%, 100%, 0.82);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background .2s ease, color .2s ease;
-}
-
-.hd-signout-button:hover {
-  background: hsla(0, 0%, 100%, 0.2);
-  color: hsl(0, 0%, 100%);
 }
 
 .hd-feature-copy {
@@ -341,8 +267,7 @@
 
   .hd-logo-box,
   .hd-dropdown-menu,
-  .hd-dropdown-toggle svg,
-  .hd-give-button {
+  .hd-dropdown-toggle svg {
     transition: none;
   }
 }
@@ -463,12 +388,6 @@
   .hd-dropdown-item {
     padding: 12px 14px;
     font-size: 14px;
-    border-radius: 8px;
-  }
-
-  .hd-give-button {
-    margin: 4px 0 0;
-    text-align: center;
     border-radius: 8px;
   }
 

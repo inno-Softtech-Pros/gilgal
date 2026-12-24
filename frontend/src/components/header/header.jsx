@@ -2,7 +2,6 @@
 import { useEffect, useState, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { AuthProvider } from "../../context/auth.jsx";
 import "./header.css";
 
 // [label, path, optional dropdown items]
@@ -11,7 +10,7 @@ const LINKS = [
   ["About Us", "/about-us", [["Our Journey", "/about-us/journey"]]],
   ["Events", "/events"],
   ["Media", "/media"],
-  ["Blogs","/blogs"],
+  ["Blogs", "/blogs"],
   ["Gallery", "/gallery"],
   ["Contact", "/contact-us"]
 ];
@@ -82,15 +81,7 @@ function NavDropdown({ label, path, items, onNavigate }) {
 }
 
 export default function Header({ backgroundImage, title, subtitle }) {
-  const { name, isAuthenticated, clearUser } = AuthProvider.useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const handleSignOut = async () => {
-    const { signOut } = await import("aws-amplify/auth");
-    clearUser();
-    await signOut();
-  };
-
   const closeMenu = () => setMenuOpen(false);
 
   return (
@@ -131,23 +122,7 @@ export default function Header({ backgroundImage, title, subtitle }) {
                 </NavLink>
               )
             )}
-            <NavLink className="hd-give-button" to="/donations" onClick={closeMenu}>
-              Give
-            </NavLink>
           </nav>
-
-          {isAuthenticated ? (
-            <div className="hd-auth">
-              <span className="hd-user-name">{name}</span>
-              <button type="button" className="hd-signout-button" onClick={handleSignOut}>
-                Sign Out
-              </button>
-            </div>
-          ) : (
-            <NavLink className="hd-signin-button" to="/coming-soon" onClick={closeMenu}>
-              Sign In
-            </NavLink>
-          )}
         </div>
 
         <div className="hd-feature-copy" aria-hidden="true">
