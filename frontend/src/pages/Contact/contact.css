@@ -28,42 +28,6 @@
   color: var(--blue);
 }
 
-/* Hero: fills the whole screen, the rest of the page appears on scroll */
-.contact-hero {
-  position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 420px;
-  background: #1c1a22 center / cover no-repeat;
-  color: #fff;
-  text-align: center;
-}
-
-.contact-hero__title {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 45%;
-  transform: translateY(-50%);
-  margin: 0;
-  padding-left: 0.4em; /* balances the trailing letter-spacing */
-  font-size: clamp(30px, 4.4vw, 64px);
-  font-weight: 400;
-  letter-spacing: 0.4em;
-}
-
-.contact-hero__subtitle {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 58%;
-  transform: translateY(-50%);
-  margin: 0;
-  padding: 0 16px;
-  font-size: clamp(18px, 2.65vw, 38px);
-  font-weight: 700;
-}
-
 /* Email / Visit / Call */
 .contact-info {
   display: flex;
@@ -77,15 +41,15 @@
 }
 
 .contact-info__item--wide {
-  max-width: 624px;
+  max-width: 490px;
 }
 
 .contact-info__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: clamp(64px, 6.9vw, 99px);
-  height: clamp(64px, 6.9vw, 99px);
+  width: clamp(56px, 5vw, 72px);
+  height: clamp(56px, 5vw, 72px);
   border: 3px solid #9fb0c9;
   border-radius: clamp(12px, 1.25vw, 18px);
   color: var(--navy);
@@ -97,15 +61,15 @@
 }
 
 .contact-info__item h2 {
-  margin: clamp(10px, 1.3vw, 18px) 0 clamp(6px, 0.85vw, 12px);
-  font-size: clamp(22px, 2.8vw, 40px);
+  margin: clamp(10px, 1.1vw, 14px) 0 clamp(4px, 0.6vw, 8px);
+  font-size: clamp(18px, 1.9vw, 28px);
   font-weight: 700;
   color: var(--ink);
 }
 
 .contact-info__item p {
   margin: 0;
-  font-size: clamp(14px, 1.55vw, 22px);
+  font-size: clamp(13px, 1.15vw, 16px);
   line-height: 1.55;
   color: #536b87;
 }

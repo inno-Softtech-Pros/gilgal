@@ -460,3 +460,19 @@
     border-radius: 28px;
   }
 }
+
+/* App download buttons: keep both on one row on phones */
+@media (max-width: 600px) {
+  .about-app__download {
+    gap: 12px 10px;
+  }
+
+  .about-app__download strong {
+    flex-basis: 100%;
+    margin-right: 0;
+  }
+
+  .about-app__download img {
+    height: clamp(34px, 10vw, 40px);
+  }
+}

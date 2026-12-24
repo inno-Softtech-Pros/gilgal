@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { Mail, MapPin, Phone, Send, User } from "lucide-react";
+import useFeatureHeader from "../../hooks/useFeatureHeader";
 import "./contact.css";
+
+const FEATURE_HEADER = {
+  backgroundImage: "/images/heroes/contact-hero.jpg",
+  title: "Get in Touch",
+  subtitle: "We'd love to hear from you!"
+};
 
 const IMG = "/images/contact";
 
@@ -196,16 +203,9 @@ function AreaCard({ name, img, leader, phone }) {
 }
 
 export default function Contact() {
+  useFeatureHeader(FEATURE_HEADER);
   return (
     <div className="contact">
-      {/* Hero */}
-      <section
-        className="contact-hero"
-        style={{ backgroundImage: `url(${IMG}/contact-hero.jpg)` }}
-      >
-        <h1 className="contact-hero__title">GET IN TOUCH</h1>
-        <p className="contact-hero__subtitle">We would love to hear from you</p>
-      </section>
 
       {/* Email / Visit / Call */}
       <section className="contact-info">
@@ -228,7 +228,7 @@ export default function Contact() {
           <span className="contact-info__icon"><Phone size={56} strokeWidth={2.25} aria-hidden="true" /></span>
           <h2>CALL US</h2>
           <p>
-            <a href="tel:+919880077023">+91 - 9880077023</a> /<br />
+            <a href="tel:+919880077023">+91 - 9880077023</a> <br />
             <a href="tel:+919844072577">+91 - 9844072577</a>
           </p>
         </div>

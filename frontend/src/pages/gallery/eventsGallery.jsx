@@ -1,7 +1,6 @@
 // frontend/src/pages/gallery/eventsGallery.jsx
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ChevronDown, Search } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 const IMG = "/images/gallery/events";
 
@@ -228,10 +227,6 @@ export function PhotoMosaic({ tiles, width, height, photos }) {
   );
 }
 
-// Dropdown options: "All" first, then one option per event box.
-// `value` is the selected event slug ("" means All).
-const EVENT_OPTIONS = [{ slug: "", title: "All" }, ...EVENTS.map(({ slug, title }) => ({ slug, title }))];
-
 // Custom event dropdown: a search bar on top, then All and the event names
 function EventDropdown({ value, onChange }) {
   const [open, setOpen] = useState(false);
@@ -315,43 +310,17 @@ function EventDropdown({ value, onChange }) {
 }
 
 function EventList() {
-  const [selectedSlug, setSelectedSlug] = useState("");
-  const [query, setQuery] = useState("");
-  const search = query.trim().toLowerCase();
-  const visible = EVENTS.filter((event) => (!selectedSlug || event.slug === selectedSlug) && event.title.toLowerCase().includes(search));
-
   return (
-    <>
-      <div className="events-controls">
-        <EventDropdown value={selectedSlug} onChange={setSelectedSlug} />
-
-        <label className="events-search">
-          <Search size={28} strokeWidth={2} aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search here..."
-            aria-label="Search events"
-          />
-        </label>
-      </div>
-
-      {visible.length > 0 ? (
-        <ul className="events-grid">
-          {visible.map(({ slug, title, cover }) => (
-            <li key={slug} className="event-card">
-              <Link to={`/gallery/events/${slug}`}>
-                {cover ? <img src={`${IMG}/${cover}`} alt="" loading="lazy" /> : <span className="event-card__placeholder" />}
-                <span className="event-card__title">{title}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="gallery-grid__empty">No events found.</p>
-      )}
-    </>
+    <ul className="events-grid">
+      {EVENTS.map(({ slug, title, cover }) => (
+        <li key={slug} className="event-card">
+          <Link to={`/gallery/events/${slug}`}>
+            {cover ? <img src={`${IMG}/${cover}`} alt="" loading="lazy" /> : <span className="event-card__placeholder" />}
+            <span className="event-card__title">{title}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

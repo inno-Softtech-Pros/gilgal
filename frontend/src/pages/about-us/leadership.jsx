@@ -7,7 +7,6 @@ import "./leadership.css";
 const FEATURE_HEADER = {
   backgroundImage: "/images/heroes/about-us-hero.jpg",
   title: "Leadership Team",
-  subtitle: "<Replace with suitable subtitle>"
 };
 
 /* ---------- Image paths (put these files in /public/images) ---------- */
@@ -22,13 +21,12 @@ const PHOTOS = "/images/about/leadership";
 const TEAM = [
   { name: "Terrin & Jocelyn", role: "Youth Ministry Leader", photo: "terrin-jocelyn.jpg", position: "52% center" },
   { name: "Gladsy Denny", role: "Women's Ministry Leader", photo: "gladsy-denny.jpg", position: "46% 21%", zoom: 1.15 },
-  { name: "Name Here", role: "Children's Ministry Leader" },
+  { name: "Ann Susan Mathew", role: "Children's Ministry Leader", photo: "ann-susan.jpg", position: "center" },
   { name: "Philips Mathew", role: "Worship Ministry Leader", photo:"philips-mathew.jpg", position: "center left", zoom: 1.2 },
-  { name: "Sis Aji G Kurien", role: "Prayer Ministry Coordinator",photo: "aji_kurien.jpg", position: "center top" },
-  { name: "Name Here", role: "Media Ministry Leader" },
-  { name: "Name Here", role: "Hospitality Ministry Leader" },
-  { name: "Name Here", role: "Facilities Ministry Leader" },
-  { name: "Ms. Linette John", role: "Counselling Team Leader" },
+  { name: "Aji G Kurien", role: "Prayer Ministry Coordinator",photo: "aji_kurien.jpg", position: "center top" },
+  { name: "Rejoice Daniel John", role: "Media Ministry Leader", photo: "rejoice-daniel.jpg", position: "center" },
+  { name: "Johnson & Megha", role: "Facilities & Maintenance Team Leaders", photo: "br_johnson _sis_megha.jpg", position: "center" },
+  { name: "Linette John", role: "Counselling Team Leader", photo: "linette-john.jpg", position: "center" },
 ];
 
 export default function Leadership() {
@@ -40,11 +38,6 @@ export default function Leadership() {
 
   return (
     <div className="leadership">
-      {/* Hero: same classes as the About Us page */}
-      <section className="about-hero" style={{ backgroundImage: `url(${IMG}/hero.jpg)` }}>
-        <h1 className="about-hero__title">OUR TEAM</h1>
-      </section>
-
       {/* Team grid */}
       <section className="leadership__team">
         <h2 className="leadership__heading">Meet our Leadership Team</h2>

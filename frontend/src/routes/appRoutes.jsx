@@ -15,6 +15,8 @@ import Gallery from "../pages/gallery/gallery";
 
 import Contact from "../pages/Contact/contact";
 
+import Give from "../pages/give/give";
+
 import ComingSoon from "../pages/coming-soon/comingSoon";
 import NotFound from "../pages/not-found/notFound";
 
@@ -40,6 +42,9 @@ export default function AppRoutes() {
 
         {/* Contact */}
         <Route path="/contact-us" element={<Contact />} />
+
+        {/* Give */}
+        <Route path="/donations" element={<Give />} />
       </Route>
 
       <Route

@@ -3,19 +3,21 @@ import { useEffect, useRef, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import apiClient from "../../config/axios";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
+import { HiOutlineUserGroup } from "react-icons/hi2";
+import { FaHandsClapping, FaBookBible } from "react-icons/fa6";
 import "./home.css";
 
 const FEATURE_HEADER = {
   backgroundImage: "/images/heroes/home-hero.jpg",
   title: "Home",
-  subtitle: "Welcome to our church!"
+  subtitle: "Welcome to Gilgal AG church!"
 };
 
 /* ---------- Image paths (put these files in /public/images) ---------- */
 const IMG = {
-  intro1: "/images/intro-1.jpg",
-  intro2: "/images/intro-2.jpg",
-  pastor: "/images/pastor.jpg",
+  intro1: "/images/home/intro-1.jpg",
+  intro2: "/images/home/intro-2.jpg",
+  pastor: "/images/home/pastor.jpg",
   phone: "/images/ocl-app/app-phone.png",
   appStore: "/images/ocl-app/app-store.png",
   playStore: "/images/ocl-app/google-play.png",
@@ -27,15 +29,15 @@ const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ourchu
 
 /* ---------- Static data ---------- */
 const INFO = [
-  { icon: "🕘", title: "Sunday Service", text: "9:00 AM - 11:00 AM" },
+  { icon: "🕘", title: "Sunday Service", text: "9:30 AM - 11:30 AM" },
   { icon: "📍", title: "Location", text: "Singasandra, Bangalore" },
   { icon: "👥", title: "Join Our Community", text: "All Are Welcome" }
 ];
 
 const QUICK_CARDS = [
-  { icon: "📖", title: "Daily Devotion", text: "Read Today", tone: "pink" },
-  { icon: "✨", title: "Motivation", text: "Get Inspired", tone: "blue" },
-  { icon: "📜", title: "Scripture", text: "Explore Word", tone: "green" }
+  { img: "/images/home/devotion.jpg", title: "Daily Devotion" },
+  { img: "/images/home/motivation.jpg", title: "Motivation" },
+  { img: "/images/home/scripture.jpg", title: "Scriptures" }
 ];
 
 const BELIEFS = [
@@ -58,15 +60,15 @@ const BELIEFS = [
 
 const EXPECT = [
   {
-    icon: "🫂",
+    icon: HiOutlineUserGroup,   // was "🫂"
     text: "Come as you are! We have a relaxed, welcoming environment where you can feel comfortable being yourself."
   },
   {
-    icon: "🙌",
+    icon: FaHandsClapping,   // was "👏"
     text: "Our worship is contemporary and heartfelt, designed to help you connect with God in a meaningful way."
   },
   {
-    icon: "✝️",
+    icon: FaBookBible,   // was "📖"
     text: "Messages that apply biblical truth to everyday living, helping you grow in your faith and relationship with God."
   }
 ];
@@ -270,15 +272,14 @@ export default function Home() {
         </Reveal>
 
         <div className="intro__cards">
-          {QUICK_CARDS.map((c, i) => (
-            <Reveal as="a" href="#" key={c.title} delay={i * 120} className={`quick-card tone-${c.tone}`}>
-              <span className="quick-card__icon">{c.icon}</span>
-              <strong>{c.title}</strong>
-              <small>{c.text}</small>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+          {QUICK_CARDS.map(({ img, title }, i) => (
+            <Reveal as="a" href="#" key={title} delay={i * 120} className="quick-link">
+              <img src={img} alt="" />
+              <span>{title}</span>
+              </Reveal>
+            ))}
+            </div>
+            </section>
 
       {/* ===== Pastor message ===== */}
       <section className="pastor">
@@ -292,7 +293,9 @@ export default function Home() {
             Our Pastor
           </h2>
           <p>
-            Welcome to Gilgal AG! I'm so glad you're here visiting our website. Whether you're searching for a church home, or simply
+            Welcome to Gilgal AG! 
+            <br />
+            I'm so glad you're here visiting our website. Whether you're searching for a church home, or simply
             curious, I believe it's not by accident that you've landed here. We opened our home in Bangalore as a place of worship in 1996.
             Since then, the Holy Spirit has faithfully led us in establishing Gilgal AG Church.
           </p>
@@ -314,8 +317,8 @@ export default function Home() {
         <div className="grid grid--3">
           {BELIEFS.map((b, i) => (
             <Reveal key={b.title} delay={i * 120} className={`belief-card tone-${b.tone}`}>
-              <p>{b.text}</p>
               <h3>{b.title}</h3>
+              <p>{b.text}</p>
             </Reveal>
           ))}
         </div>
@@ -327,12 +330,14 @@ export default function Home() {
           What to Expect
         </Reveal>
         <div className="grid grid--3">
-          {EXPECT.map((e, i) => (
+          {EXPECT.map(({ icon: Icon, text }, i) => (
             <Reveal key={i} delay={i * 120} className="expect__item">
-              <span className="expect__icon">{e.icon}</span>
-              <p>{e.text}</p>
-            </Reveal>
-          ))}
+              <span className="expect__icon">
+                <Icon aria-hidden="true" />
+                </span>
+                <p>{text}</p>
+                </Reveal>
+              ))}
         </div>
       </section>
 

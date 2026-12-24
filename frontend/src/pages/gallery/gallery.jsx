@@ -9,7 +9,7 @@ import "./gallery.css";
 const FEATURE_HEADER = {
   backgroundImage: "/images/heroes/gallery-hero.jpg",
   title: "Gallery",
-  subtitle: "<Replace with suitable subtitle>"
+  subtitle: "Moments from our church family"
 };
 
 /* ---------- Image paths (put these files in /public/images) ---------- */

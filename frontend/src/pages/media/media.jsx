@@ -7,7 +7,7 @@ import "./media.css";
 const FEATURE_HEADER = {
   backgroundImage: "/images/heroes/media-hero.jpg",
   title: "Media",
-  subtitle: "<Replace with suitable subtitle>"
+  subtitle: "Sermons, teachings, and spiritual insights"
 };
 
 /* ---------- Config ---------- */

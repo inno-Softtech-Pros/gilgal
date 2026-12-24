@@ -2,7 +2,6 @@
 import { useEffect, useState, useRef } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { AuthProvider } from "../../context/auth.jsx";
 import "./header.css";
 
 // [label, path, optional dropdown items]
@@ -81,14 +80,7 @@ function NavDropdown({ label, path, items, onNavigate }) {
 }
 
 export default function Header({ backgroundImage, title, subtitle }) {
-  const { name, isAuthenticated, clearUser } = AuthProvider.useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const handleSignOut = async () => {
-    const { signOut } = await import("aws-amplify/auth");
-    clearUser();
-    await signOut();
-  };
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -96,12 +88,9 @@ export default function Header({ backgroundImage, title, subtitle }) {
     <header className="hd-main" style={backgroundImage ? { "--hd-background-image": `url("${backgroundImage}")` } : undefined}>
       <div className="hd-overlay" />
       <div className="hd-container">
-        <NavLink className="hd-logo-box" to="/home" aria-label="Gilgal AG home">
-          <img
-            className="hd-logo-img"
-            src="/images/logos/gagiwc_logo_white-text_transp-bg.png"
-            alt="Gilgal AG International Worship Centre"
-          />
+        <NavLink className="hd-logo-box" to="/home" aria-label="Gilgal AG International Worship Center home">
+          <img className="hd-logo-img" src="/images/logos/gagiwc_logo_white-text_transp-bg.png" alt="" />
+          <span className="hd-logo-text">Gilgal AG International Worship Center</span>
         </NavLink>
 
         <button
@@ -134,23 +123,9 @@ export default function Header({ backgroundImage, title, subtitle }) {
               Give
             </NavLink>
           </nav>
-
-          {isAuthenticated ? (
-            <div className="hd-auth">
-              <span className="hd-user-name">{name}</span>
-              <button type="button" className="hd-signout-button" onClick={handleSignOut}>
-                Sign Out
-              </button>
-            </div>
-          ) : (
-            <NavLink className="hd-signin-button" to="/coming-soon" onClick={closeMenu}>
-              Sign In
-            </NavLink>
-          )}
         </div>
 
         <div className="hd-feature-copy" aria-hidden="true">
-          {title && <span className="hd-eyebrow">Gilgal AG Church</span>}
           {title && <h1>{title}</h1>}
           {subtitle && <p className="hd-subtitle">{subtitle}</p>}
         </div>

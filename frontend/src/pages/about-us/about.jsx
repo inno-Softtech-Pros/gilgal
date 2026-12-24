@@ -10,7 +10,6 @@ import "./about.css";
 const FEATURE_HEADER = {
   backgroundImage: "/images/heroes/about-us-hero.jpg",
   title: "About Us",
-  subtitle: "<Replace with suitable subtitle>"
 };
 
 /* ---------- Image paths (put these files in /public/images) ---------- */
