@@ -6,6 +6,8 @@ import ProtectedRoute from "./protectedRoute";
 import Home from "../pages/home/home";
 import Events from "../pages/calendar/calendar";
 import Media from "../pages/media/media";
+import Blogs from "../pages/blogs/blogs";
+import BlogView from "../pages/blogs/view/blogView";
 
 import About from "../pages/about-us/about";
 import Journey from "../pages/about-us/journey";
@@ -25,6 +27,8 @@ export default function AppRoutes() {
         <Route path="/home" element={<Home />} />
         <Route path="/events" element={<Events />} />
         <Route path="/media" element={<Media />} />
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/blogs/:id" element={<BlogView />} />
 
         {/* About Us */}
         <Route path="/about-us" element={<About />} />

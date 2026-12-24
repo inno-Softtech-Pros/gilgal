@@ -1,1 +1,207 @@
 /* frontend/src/pages/blogs/blogs.css */
+.blogs-page {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+  color: hsl(222, 17%, 43%);
+  font-family: "Quicksand", "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+
+.blogs-page button,
+.blogs-page input {
+  font-family: inherit;
+}
+
+.blogs-empty {
+  text-align: center;
+  padding: 30px;
+}
+
+/* ─── Meta row + badge (shared by featured, cards, and blog view) ───────── */
+.blogs-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: hsl(218, 16%, 51%);
+}
+
+.blogs-badge {
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: hsl(147, 50%, 93%);
+  color: hsl(147, 35%, 32%);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* ─── Search (own full-width pill, same pattern as calendar.jsx) ────────── */
+.blogs-search {
+  height: 50px;
+  max-width: 820px;
+  margin: 0 auto 24px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 28px;
+  background: hsl(214, 71%, 31%);
+  color: hsla(0, 0%, 100%, 0.75);
+}
+
+.blogs-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: hsl(0, 0%, 100%);
+  font-size: 14px;
+}
+
+.blogs-search input::placeholder {
+  color: hsla(0, 0%, 100%, 0.7);
+}
+
+/* ─── Category chips (own row, wraps freely) ─────────────────────────────── */
+.blogs-category-chips {
+  max-width: 820px;
+  margin: 0 auto 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blogs-chip {
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid hsl(213, 40%, 85%);
+  border-radius: 18px;
+  background: hsl(0, 0%, 100%);
+  color: hsl(222, 52%, 26%);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.blogs-chip.active {
+  border-color: hsl(214, 71%, 31%);
+  background: hsl(214, 71%, 31%);
+  color: hsl(0, 0%, 100%);
+}
+
+/* ─── Grid of blog cards ──────────────────────────────────────────────────── */
+.blogs-grid {
+  max-width: 1120px;
+  margin: 0 auto 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.blogs-card {
+  overflow: hidden;
+  border: 1px solid hsl(213, 40%, 85%);
+  border-radius: 10px;
+  background: hsl(0, 0%, 100%);
+  box-shadow: 0 7px 18px hsla(218, 67%, 21%, 0.06);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.blogs-card-image {
+  height: 170px;
+  background-color: hsl(220, 16%, 82%);
+  background-image: linear-gradient(145deg, hsl(220, 16%, 82%), hsl(223, 23%, 88%));
+  background-size: cover;
+  background-position: center;
+}
+
+.blogs-card-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.blogs-card-body h3 {
+  margin: 8px 0 6px;
+  color: hsl(222, 52%, 26%);
+  font-size: 17px;
+}
+
+.blogs-card-body p {
+  margin: 0;
+  line-height: 1.45;
+  font-size: 13px;
+}
+
+.blogs-card-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: hsl(222, 52%, 26%);
+}
+
+.blogs-card-arrow {
+  color: hsl(42, 81%, 54%);
+  font-weight: 800;
+}
+
+/* ─── Pagination ──────────────────────────────────────────────────────────── */
+.blogs-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.blogs-pagination button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid hsl(218, 32%, 88%);
+  border-radius: 8px;
+  background: hsl(0, 0%, 100%);
+  color: hsl(222, 52%, 26%);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.blogs-pagination button.active {
+  border-color: hsl(214, 71%, 31%);
+  background: hsl(214, 71%, 31%);
+  color: hsl(0, 0%, 100%);
+}
+
+.blogs-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .blogs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .blogs-page {
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .blogs-grid {
+    grid-template-columns: 1fr;
+  }
+}

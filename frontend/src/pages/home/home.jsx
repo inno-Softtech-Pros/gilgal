@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 // import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
-import apiClient from "../../config/axios";
+import { publicApiClient } from "../../config/axios";
+import { PUBLIC_ENDPOINTS } from "../../services/apiEndpoints";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
 import "./home.css";
 
@@ -124,7 +125,7 @@ function useReveal() {
 function Reveal({ as: Tag = "div", delay = 0, className = "", children, ...rest }) {
   const ref = useReveal();
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }} {...rest}>
+    <Tag ref={ref} className={`home-reveal ${className}`} style={{ transitionDelay: `${delay}ms` }} {...rest}>
       {children}
     </Tag>
   );
@@ -164,8 +165,8 @@ const pad = (n) => String(n).padStart(2, "0");
 function HomeBannerContent() {
   return (
     <section className="home-banner-content">
-      <div className="ocl-app">
-        <Reveal className="ocl-app__text">
+      <div className="home-ocl-app">
+        <Reveal className="home-ocl-app__text">
           <h2>
             Experience faith at your fingertips: Introducing <em>OurChurchLink App!</em>
           </h2>
@@ -173,7 +174,7 @@ function HomeBannerContent() {
             Stay spiritually anchored wherever life takes you. Experience uninterrupted connection to Gilgal AG: stream live services with
             real-time prayer chat, receive dawn devotion, also access pastor sermon notes offline anytime.
           </p>
-          <div className="ocl-app__download">
+          <div className="home-ocl-app__download">
             <span>DOWNLOAD NOW</span>
             <a href="#" aria-label="Download on the App Store">
               <img src={IMG.appStore} alt="App Store" />
@@ -183,8 +184,8 @@ function HomeBannerContent() {
             </a>
           </div>
         </Reveal>
-        <Reveal className="ocl-app__phone" delay={150}>
-          <div className="ocl-app__circle">
+        <Reveal className="home-ocl-app__phone" delay={150}>
+          <div className="home-ocl-app__circle">
             <img src={IMG.phone} alt="OurChurchLink app preview" />
           </div>
         </Reveal>
@@ -208,18 +209,13 @@ export default function Home() {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const today = new Date();
-        const startDate = today.toISOString().split("T")[0];
-        const future = new Date(today);
-        future.setDate(future.getDate() + 90);
-        const endDate = future.toISOString().split("T")[0];
+        const today = new Date().toISOString().split("T")[0];
 
-        const res = await apiClient.get("/calendar", {
-          params: { startDate, endDate, status: "scheduled" }
-        });
-        if (!res.data.success) throw new Error();
+        const res = await publicApiClient.get(PUBLIC_ENDPOINTS.CALENDAR);
+        if (!Array.isArray(res.data.events)) throw new Error();
 
         const sorted = res.data.events
+          .filter((e) => !e.recurring && e.date >= today)
           .sort((a, b) => new Date(a.date) - new Date(b.date))
           .slice(0, 3)
           .map((e) => ({
@@ -240,12 +236,12 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="home">
+    <div className="home-page">
       {/* ===== Info strip ===== */}
-      <Reveal as="section" id="info" className="info-strip">
+      <Reveal as="section" id="info" className="home-info-strip">
         {INFO.map((i) => (
-          <div className="info-strip__item" key={i.title}>
-            <span className="info-strip__icon">{i.icon}</span>
+          <div className="home-info-strip__item" key={i.title}>
+            <span className="home-info-strip__icon">{i.icon}</span>
             <div>
               <strong>{i.title}</strong>
               <small>{i.text}</small>
@@ -255,11 +251,11 @@ export default function Home() {
       </Reveal>
 
       {/* ===== Intro ===== */}
-      <section className="intro">
-        <Reveal as="img" className="intro__img intro__img--left reveal--left" src={IMG.intro1} alt="Members in conversation" />
-        <Reveal as="img" className="intro__img intro__img--right reveal--right" src={IMG.intro2} alt="Open Bible" />
+      <section className="home-intro">
+        <Reveal as="img" className="home-intro__img home-intro__img--left home-reveal--left" src={IMG.intro1} alt="Members in conversation" />
+        <Reveal as="img" className="home-intro__img home-intro__img--right home-reveal--right" src={IMG.intro2} alt="Open Bible" />
 
-        <Reveal className="intro__text">
+        <Reveal className="home-intro__text">
           <h2>Let's Grow in Faith Together</h2>
           <p>
             Gilgal AG is a Spirit-filled community in the heart of Bangalore, where you can experience the power of God's love. Join us on a
@@ -268,10 +264,10 @@ export default function Home() {
           </p>
         </Reveal>
 
-        <div className="intro__cards">
+        <div className="home-intro__cards">
           {QUICK_CARDS.map((c, i) => (
-            <Reveal as="a" href="#" key={c.title} delay={i * 120} className={`quick-card tone-${c.tone}`}>
-              <span className="quick-card__icon">{c.icon}</span>
+            <Reveal as="a" href="#" key={c.title} delay={i * 120} className={`home-quick-card home-tone-${c.tone}`}>
+              <span className="home-quick-card__icon">{c.icon}</span>
               <strong>{c.title}</strong>
               <small>{c.text}</small>
             </Reveal>
@@ -280,11 +276,11 @@ export default function Home() {
       </section>
 
       {/* ===== Pastor message ===== */}
-      <section className="pastor">
-        <Reveal className="pastor__photo reveal--left">
+      <section className="home-pastor">
+        <Reveal className="home-pastor__photo home-reveal--left">
           <img src={IMG.pastor} alt="Pr. Denny Sam" />
         </Reveal>
-        <Reveal className="pastor__text reveal--right" delay={150}>
+        <Reveal className="home-pastor__text home-reveal--right" delay={150}>
           <h2>
             Message from
             <br />
@@ -301,18 +297,18 @@ export default function Home() {
             Christ and to build a community where everyone feels welcomed and loved as they grow in their faith. We believe God is moving
             powerfully today, and we would love for you to join us on this journey.
           </p>
-          <p className="pastor__name">Pr. Denny Sam</p>
+          <p className="home-pastor__name">Pr. Denny Sam</p>
         </Reveal>
       </section>
 
       {/* ===== What we stand for ===== */}
-      <section className="section">
-        <Reveal as="h2" className="section__title">
+      <section className="home-section">
+        <Reveal as="h2" className="home-section__title">
           What we Stand for
         </Reveal>
-        <div className="grid grid--3">
+        <div className="home-grid home-grid--3">
           {BELIEFS.map((b, i) => (
-            <Reveal key={b.title} delay={i * 120} className={`belief-card tone-${b.tone}`}>
+            <Reveal key={b.title} delay={i * 120} className={`home-belief-card home-tone-${b.tone}`}>
               <p>{b.text}</p>
               <h3>{b.title}</h3>
             </Reveal>
@@ -321,14 +317,14 @@ export default function Home() {
       </section>
 
       {/* ===== What to expect ===== */}
-      <section className="expect">
-        <Reveal as="h2" className="section__title">
+      <section className="home-expect">
+        <Reveal as="h2" className="home-section__title">
           What to Expect
         </Reveal>
-        <div className="grid grid--3">
+        <div className="home-grid home-grid--3">
           {EXPECT.map((e, i) => (
-            <Reveal key={i} delay={i * 120} className="expect__item">
-              <span className="expect__icon">{e.icon}</span>
+            <Reveal key={i} delay={i * 120} className="home-expect__item">
+              <span className="home-expect__icon">{e.icon}</span>
               <p>{e.text}</p>
             </Reveal>
           ))}
@@ -336,13 +332,13 @@ export default function Home() {
       </section>
 
       {/* ===== Sermons ===== */}
-      <section className="section">
-        <Reveal as="h2" className="section__title">
+      <section className="home-section">
+        <Reveal as="h2" className="home-section__title">
           Watch our latest Sermons
         </Reveal>
-        <div className="grid grid--3">
+        <div className="home-grid home-grid--3">
           {SERMONS.map((s, i) => (
-            <Reveal key={i} delay={i * 120} className="sermon-card">
+            <Reveal key={i} delay={i * 120} className="home-sermon-card">
               {s.youtubeId && (
                 <iframe src={`https://www.youtube.com/embed/${s.youtubeId}`} title={`Sermon ${i + 1}`} allowFullScreen loading="lazy" />
               )}
@@ -352,19 +348,19 @@ export default function Home() {
       </section>
 
       {/* ===== Countdown ===== */}
-      <section className="section countdown">
-        <Reveal as="h2" className="section__title">
+      <section className="home-section home-countdown">
+        <Reveal as="h2" className="home-section__title">
           Don't miss the next Service
         </Reveal>
-        <Reveal className="countdown__row reveal--zoom" role="timer" aria-live="off">
+        <Reveal className="home-countdown__row home-reveal--zoom" role="timer" aria-live="off">
           {[
             ["DAYS", time.days],
             ["HRS", time.hours],
             ["MINS", time.mins],
             ["SECS", time.secs]
           ].map(([label, value], i) => (
-            <div className="countdown__unit" key={label}>
-              {i > 0 && <span className="countdown__colon">:</span>}
+            <div className="home-countdown__unit" key={label}>
+              {i > 0 && <span className="home-countdown__colon">:</span>}
               <div>
                 <strong>{pad(value)}</strong>
                 <small>{label}</small>
@@ -375,28 +371,28 @@ export default function Home() {
       </section>
 
       {/* ===== Upcoming events ===== */}
-      <section className="events">
-        <Reveal className="events__intro reveal--left">
+      <section className="home-events">
+        <Reveal className="home-events__intro home-reveal--left">
           <h2>Upcoming Events</h2>
           <p>Mark your calenders</p>
-          <a href="/events" className="btn btn--gold btn--small">
+          <a href="/events" className="home-btn home-btn--gold home-btn--small">
             VIEW ALL EVENTS →
           </a>
         </Reveal>
-        <div className="events__list">
-          <div className="events__list">
+        <div className="home-events__list">
+          <div className="home-events__list">
             {eventsLoading ? (
               <p style={{ fontSize: "0.85rem" }}>Loading events...</p>
             ) : events.length === 0 ? (
               <p style={{ fontSize: "0.85rem" }}>No upcoming events.</p>
             ) : (
               events.map((e, i) => (
-                <Reveal key={e.title} delay={i * 120} className="event-card">
-                  <div className="event-card__img">{e.img ? <img src={e.img} alt={e.title} /> : <div className="event-card__empty" />}</div>
-                  <small className="event-card__date">{e.date}</small>
+                <Reveal key={e.title} delay={i * 120} className="home-event-card">
+                  <div className="home-event-card__img">{e.img ? <img src={e.img} alt={e.title} /> : <div className="home-event-card__empty" />}</div>
+                  <small className="home-event-card__date">{e.date}</small>
                   <h3>{e.title}</h3>
                   <p>{e.text}</p>
-                  <a href="/events" className="event-card__link">
+                  <a href="/events" className="home-event-card__link">
                     VIEW DETAILS ↗
                   </a>
                 </Reveal>

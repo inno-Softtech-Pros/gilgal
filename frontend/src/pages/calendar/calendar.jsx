@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { RRule } from "rrule";
 import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { publicApiClient, isCancel } from "../../config/axios";
+import { PUBLIC_ENDPOINTS } from "../../services/apiEndpoints";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
 import "./calendar.css";
 
@@ -161,7 +162,7 @@ export default function Events() {
       setLoading(true);
       setError(null);
       try {
-        const res = await publicApiClient.get("/public/calendar", { signal: controller.signal });
+        const res = await publicApiClient.get(PUBLIC_ENDPOINTS.CALENDAR, { signal: controller.signal });
         const data = res.data;
         const rawEvents = data.events || [];
         const expanded = expandAllEvents(rawEvents).map(transformOccurrence);

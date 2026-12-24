@@ -1,0 +1,179 @@
+/* frontend/src/pages/blogs/view/blogView.css */
+.blog-view-page {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+  color: hsl(222, 17%, 43%);
+  font-family: "Quicksand", "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+
+.blog-view-page button {
+  font-family: inherit;
+}
+
+/* ─── Top bar: back + share ───────────────────────────────────────────────── */
+.blog-view-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.blog-view-back {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid hsl(213, 40%, 85%);
+  border-radius: 20px;
+  padding: 0 16px;
+  background: hsl(0, 0%, 100%);
+  color: hsl(222, 52%, 26%);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.blog-view-back:hover {
+  background: hsl(214, 64%, 96%);
+}
+
+.blog-view-share {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid hsl(213, 40%, 85%);
+  border-radius: 50%;
+  background: hsl(0, 0%, 100%);
+  color: hsl(222, 52%, 26%);
+  cursor: pointer;
+}
+
+.blog-view-share:hover {
+  background: hsl(214, 64%, 96%);
+}
+
+.blog-view-copied {
+  margin: -12px 0 24px;
+  text-align: right;
+  color: hsl(147, 35%, 32%);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ─── Header ───────────────────────────────────────────────────────────────── */
+.blog-view-header {
+  margin-bottom: 32px;
+}
+
+.blog-view-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: hsl(218, 16%, 51%);
+}
+
+.blog-view-header h1 {
+  margin: 10px 0 8px;
+  color: hsl(222, 52%, 26%);
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.blog-view-author {
+  margin: 0 0 20px;
+  font-size: 14px;
+  font-weight: 700;
+  color: hsl(222, 52%, 26%);
+}
+
+.blog-view-image {
+  display: flex;
+  justify-self: center;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+/* ─── Content (sanitized HTML from the rich text editor) ─────────────────── */
+.blog-view-content {
+  font-size: 16px;
+  line-height: 1.7;
+  color: hsl(222, 17%, 30%);
+}
+
+.blog-view-content p {
+  margin: 0 0 18px;
+}
+
+.blog-view-content ul,
+.blog-view-content ol {
+  margin: 0 0 18px;
+  padding-left: 24px;
+}
+
+.blog-view-content li {
+  margin-bottom: 6px;
+}
+
+.blog-view-content h2 {
+  margin: 32px 0 14px;
+  color: hsl(222, 52%, 26%);
+  font-size: 22px;
+}
+
+.blog-view-content h3 {
+  margin: 26px 0 12px;
+  color: hsl(222, 52%, 26%);
+  font-size: 18px;
+}
+
+.blog-view-content a {
+  color: hsl(214, 71%, 31%);
+  text-decoration: underline;
+}
+
+.blog-view-content img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.blog-view-content blockquote {
+  margin: 20px 0;
+  padding: 14px 20px;
+  border-left: 4px solid hsl(42, 81%, 54%);
+  background: hsl(45, 100%, 97%);
+  font-style: italic;
+  color: hsl(222, 17%, 36%);
+}
+
+.blog-view-content strong {
+  color: hsl(222, 52%, 26%);
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .blog-view-page {
+    padding-inline: 14px;
+  }
+
+  .blog-view-header h1 {
+    font-size: 26px;
+  }
+
+  .blog-view-image {
+    max-height: 260px;
+  }
+
+  .blog-view-content {
+    font-size: 15px;
+  }
+}

@@ -11,6 +11,7 @@ const LINKS = [
   ["About Us", "/about-us", [["Our Journey", "/about-us/journey"]]],
   ["Events", "/events"],
   ["Media", "/media"],
+  ["Blogs","/blogs"],
   ["Gallery", "/gallery"],
   ["Contact", "/contact-us"]
 ];

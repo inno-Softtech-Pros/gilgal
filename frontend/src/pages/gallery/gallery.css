@@ -196,7 +196,7 @@
   padding: 0 clamp(14px, 1.6vw, 22px) 0 clamp(18px, 2.4vw, 34px);
   background: hsl(209, 92%, 29%);
   border: 2px solid hsl(214, 69%, 23%);
-  border-radius: 999px;
+  border-radius: 100px;
   cursor: pointer;
   font: inherit;
   font-size: clamp(15px, 1.8vw, 26px);
@@ -242,7 +242,7 @@
   height: 44px;
   padding: 0 16px;
   border: 1.5px solid hsl(214, 69%, 23%);
-  border-radius: 999px;
+  border-radius: 100px;
   color: hsl(214, 69%, 23%);
 }
 
@@ -329,7 +329,7 @@
   height: clamp(44px, 3.9vw, 56px);
   padding: 0 clamp(14px, 2vw, 28px);
   border: 2px solid hsl(214, 69%, 23%);
-  border-radius: 999px;
+  border-radius: 100px;
   color: hsl(214, 69%, 23%);
 }
 
