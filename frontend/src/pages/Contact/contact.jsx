@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, MapPin, Phone, Send, User } from "lucide-react";
+import { Mail, MapPin, Phone, Send } from "lucide-react";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
 import "./contact.css";
 
@@ -24,11 +24,11 @@ const FORM_TABS = ["General Message", "Prayer Request", "Message Pastor"];
 
 // Fill in leader + phone for each area. While empty, "Coming soon" is shown on the back.
 const AREA_GROUPS = [
-  { name: "Electronic City", img: "area-electronic-city.jpg", leader: "", phone: "" },
-  { name: "HSR Layout", img: "area-hsr-layout.jpg", leader: "", phone: "" },
-  { name: "BTM Layout", img: "area-btm-layout.jpg", leader: "", phone: "" },
-  { name: "Sarjapur Road", img: "area-sarjapur-road.jpg", leader: "", phone: "" },
-  { name: "Whitefield & Hennur", img: "area-whitefield-hennur.jpg", leader: "", phone: "" },
+  { name: "Electronic City", img: "area-electronic-city.jpg" },
+  { name: "HSR Layout", img: "area-hsr-layout.jpg" },
+  { name: "BTM Layout", img: "area-btm-layout.jpg"},
+  { name: "Sarjapur Road", img: "area-sarjapur-road.jpg" },
+  { name: "Whitefield & Hennur", img: "area-whitefield-hennur.jpg" },
 ];
 
 function Field({ label, name, type = "text", required, className = "", multiline }) {
@@ -134,9 +134,8 @@ function ContactForm() {
   );
 }
 
-function AreaCard({ name, img, leader, phone }) {
+function AreaCard({ name, img }) {
   const [flipped, setFlipped] = useState(false);
-  const phoneHref = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : null;
 
   return (
     <li className={`area-card${flipped ? " is-flipped" : ""}`}>
@@ -164,28 +163,19 @@ function AreaCard({ name, img, leader, phone }) {
 
           <div className="area-card__detail">
             <span className="area-card__icon">
-              <User size={22} strokeWidth={2} aria-hidden="true" />
+              <Mail size={22} strokeWidth={2} aria-hidden="true" />
             </span>
-            <span className="area-card__label">Area Leader</span>
-            <p className="area-card__value">{leader || "Coming soon"}</p>
-          </div>
-
-          <div className="area-card__detail">
-            <span className="area-card__icon">
-              <Phone size={22} strokeWidth={2} aria-hidden="true" />
-            </span>
-            <span className="area-card__label">Contact Number</span>
-            {phoneHref ? (
+            <p className="area-card__value">
+              If you would like to know more please reach out to us on{" "}
               <a
-                className="area-card__value area-card__phone"
-                href={phoneHref}
-                tabIndex={flipped ? 0 : -1}
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=gagiwc@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={flipped ? 0 : -1}
               >
-                {phone}
+                gagiwc@gmail.com
               </a>
-            ) : (
-              <p className="area-card__value">Coming soon</p>
-            )}
+            </p>
           </div>
 
           <button

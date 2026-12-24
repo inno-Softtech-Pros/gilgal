@@ -434,6 +434,7 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  margin-top: auto;
 }
 
 .area-card__icon {
@@ -447,25 +448,13 @@
   color: #e6b325;
 }
 
-.area-card__label {
-  font-size: clamp(11px, 1.05vw, 15px);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #e6b325;
-}
-
 .area-card__value {
-  margin: 0;
-  font-size: clamp(14px, 1.5vw, 22px);
+  margin: 8px 0 0;
+  font-size: clamp(13px, 1.2vw, 17px);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.5;
   color: #fff;
-  word-break: normal;
-  overflow-wrap: anywhere; /* only breaks if a name is wider than the card */
-}
-
-.area-card__phone {
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .area-card__back .area-card__more {
