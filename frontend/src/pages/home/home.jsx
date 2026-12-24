@@ -1,8 +1,8 @@
 // frontend/src/pages/home/home.jsx
 import { useEffect, useRef, useState } from "react";
 import WhatsAppButton from "../../components/whatsapp/whatsapp";
-import intro1 from "../../assets/home/intro1.png";
-import "./home.css";
+
+
 
 import VideoCard from "./videoCard";
 import { useLatestSermons, useLiveStream } from "../../hooks/useVideos";
@@ -362,21 +362,7 @@ const videos = [...(live ? [live] : []), ...sermons.filter((s) => s.id !== live?
   </div>
 </section>
 
-      {/* ===== Sermons =====
-      <section className="section">
-        <Reveal as="h2" className="section__title">
-          Watch our latest Sermons
-        </Reveal>
-        <div className="grid grid--3">
-          {SERMONS.map((s, i) => (
-            <Reveal key={i} delay={i * 120} className="sermon-card">
-              {s.youtubeId && (
-                <iframe src={`https://www.youtube.com/embed/${s.youtubeId}`} title={`Sermon ${i + 1}`} allowFullScreen loading="lazy" />
-              )}
-            </Reveal>
-          ))}
-        </div>
-      </section> */}
+    
 
       {/* ===== Countdown ===== */}
       <section className="section countdown">

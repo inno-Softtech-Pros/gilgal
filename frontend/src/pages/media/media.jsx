@@ -22,11 +22,11 @@ const CHANNEL_NAME = "Gilgal AG International Worship Centre";
 // Any image inside /public works, change the path if you prefer another logo.
 const CHANNEL_AVATAR = "/gagiwc_logo_white-text_transp-bg.png";
 
-// path = last part of /youtube-settings/playlists/<path>; tabs without a path show "coming soon"
+// path = last part of /public/playlists/<path>; tabs without a path show "coming soon"
 const TABS = [
   { key: "live", label: "Live Stream" },
-  { key: "sermons", label: "Sermons", path: "latest", kicker: "Latest message", noun: "sermons" },
-  { key: "music", label: "Praise & Worship", path: "music/latest", kicker: "Latest worship", noun: "songs" },
+  { key: "sermons", label: "Sermons", path: "sermons", kicker: "Latest message", noun: "sermons" },
+  { key: "music", label: "Praise & Worship", path: "music", kicker: "Latest worship", noun: "songs" },
   { key: "podcast", label: "Podcast" }
 ];
 
@@ -92,18 +92,7 @@ const fromApi = (item) =>
 // The API sends YouTube's small thumbnail, so ask for the HD one first
 const bestThumb = (url = "") => url.replace("/mqdefault.jpg", "/maxresdefault.jpg");
 
-// Sends the signed-in user's Cognito token, if there is one.
-// If the API wants the raw token instead of "Bearer <token>", remove "Bearer " below.
-const getAuthHeaders = async () => {
-  try {
-    const { fetchAuthSession } = await import("aws-amplify/auth");
-    const { tokens } = await fetchAuthSession();
-    const token = tokens?.idToken?.toString();
-    return token ? { Authorization: `Bearer ${token}` } : {};
-  } catch {
-    return {};
-  }
-};
+
 
 /* ---------- Data hook ---------- */
 function useMedia(path, reloadKey) {
@@ -118,20 +107,15 @@ function useMedia(path, reloadKey) {
     const controller = new AbortController();
 
     (async () => {
-      try {
+           try {
         const res = await fetch(`${API_URL}/public/playlists/${path}`, { signal: controller.signal });
-
-        if (res.status === 401 || res.status === 403) {
-          setState({ items: [], status: "auth" });
-          return;
-        }
         if (!res.ok) throw new Error(`Request failed: ${res.status}`);
 
         const json = await res.json();
         const list = Array.isArray(json) ? json : json.data || [];
-        setState({ items: list.map(fromApi), status: "ready" });
+        setState({ requestKey, items: list.map(fromApi), status: "ready" });
       } catch (err) {
-        if (err.name !== "AbortError") setState({ items: [], status: "error" });
+        if (err.name !== "AbortError") setState({ requestKey, items: [], status: "error" });
       }
     })();
 
@@ -313,13 +297,7 @@ function MediaList({ tab }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [playing]);
 
-  if (status === "auth") {
-    return (
-      <div className="sm-wrap sm-state">
-        <p>Please sign in to watch the {tab.noun}.</p>
-      </div>
-    );
-  }
+ 
 
   if (status === "error") {
     return (
