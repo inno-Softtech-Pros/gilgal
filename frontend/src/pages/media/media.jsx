@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 // import apiClient from "../../config/axios";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
 import "./media.css";
+import { CHURCH_ID } from "../../config/church";
 
 const FEATURE_HEADER = {
   backgroundImage: "/images/heroes/media-hero.jpg",
@@ -11,8 +12,8 @@ const FEATURE_HEADER = {
 };
 
 /* ---------- Config ---------- */
+// Base URL of the existing API, no trailing slash. Set VITE_API_URL in frontend/.env and in Vercel.
 const API_URL = import.meta.env.VITE_API_URL;
-
 const PAGE_SIZE = 9;
 const DEFAULT_SPEAKER = "Rev. Denny Sam"; // used when the title has no speaker in it
 const CHANNEL_NAME = "Gilgal AG International Worship Centre";
@@ -21,11 +22,11 @@ const CHANNEL_NAME = "Gilgal AG International Worship Centre";
 // Any image inside /public works, change the path if you prefer another logo.
 const CHANNEL_AVATAR = "/gagiwc_logo_white-text_transp-bg.png";
 
-// path = endpoint on your backend; tabs without a path show "coming soon"
+// path = last part of /public/playlists/<path>; tabs without a path show "coming soon"
 const TABS = [
   { key: "live", label: "Live Stream" },
-  { key: "sermons", label: "Sermons", path: "latest", kicker: "Latest message", noun: "sermons" },
-  { key: "music", label: "Praise & Worship", path: "music/latest", kicker: "Latest worship", noun: "songs" },
+  { key: "sermons", label: "Sermons", path: "sermons", kicker: "Latest message", noun: "sermons" },
+  { key: "music", label: "Praise & Worship", path: "music", kicker: "Latest worship", noun: "songs" },
   { key: "podcast", label: "Podcast" }
 ];
 
@@ -79,8 +80,19 @@ const normalize = (item) => {
   };
 };
 
+// The API's field names -> the names this page uses
+const fromApi = (item) =>
+  normalize({
+    ...item,
+    id: item.platformId || item.id,
+    videoUrl: item.contentUrl || item.videoUrl,
+    date: item.publishedAt || item.date,
+  });
+
 // The API sends YouTube's small thumbnail, so ask for the HD one first
 const bestThumb = (url = "") => url.replace("/mqdefault.jpg", "/maxresdefault.jpg");
+
+
 
 /* ---------- Data hook ---------- */
 function useMedia(path, reloadKey) {
@@ -94,17 +106,18 @@ function useMedia(path, reloadKey) {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch(`${API_URL}/sermons/${path}?limit=50`, { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error("Request failed");
-        return res.json();
-      })
-      .then(({ data }) => setState({ items: (data || []).map(normalize), status: "ready" }))
-      .catch((err) => {
-        if (err.name !== "AbortError") {
-          setState({ requestKey, items: [], status: "error" });
-        }
-      });
+    (async () => {
+           try {
+        const res = await fetch(`${API_URL}/public/playlists/${path}`, { signal: controller.signal });
+        if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+
+        const json = await res.json();
+        const list = Array.isArray(json) ? json : json.data || [];
+        setState({ requestKey, items: list.map(fromApi), status: "ready" });
+      } catch (err) {
+        if (err.name !== "AbortError") setState({ requestKey, items: [], status: "error" });
+      }
+    })();
 
     return () => controller.abort();
   }, [path, requestKey]);
@@ -232,7 +245,7 @@ function MediaList({ tab }) {
   const [toast, setToast] = useState("");
   const gridRef = useRef(null);
 
-  // The newest item is featured at the top, the rest go in the grid
+  // The newest item (the API sends newest first) is featured, the rest go in the grid
   const featured = items[0];
   const rest = items.slice(1);
 
@@ -283,6 +296,8 @@ function MediaList({ tab }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [playing]);
+
+ 
 
   if (status === "error") {
     return (

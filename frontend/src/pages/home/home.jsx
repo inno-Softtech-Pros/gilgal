@@ -1,5 +1,11 @@
 // frontend/src/pages/home/home.jsx
 import { useEffect, useRef, useState } from "react";
+import WhatsAppButton from "../../components/whatsapp/whatsapp";
+
+
+
+import VideoCard from "./videoCard";
+import { useLatestSermons, useLiveStream } from "../../hooks/useVideos";
 import { useOutletContext } from "react-router-dom";
 import apiClient from "../../config/axios";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
@@ -68,7 +74,7 @@ const EXPECT = [
 ];
 
 // Add a youtubeId to show a video, leave it empty for a placeholder card
-const SERMONS = [{ youtubeId: "" }, { youtubeId: "" }, { youtubeId: "" }];
+// const SERMONS = [{ youtubeId: "" }, { youtubeId: "" }, { youtubeId: "" }];
 
 const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MONTH_NAMES = [
@@ -196,6 +202,11 @@ export default function Home() {
   const [eventsLoading, setEventsLoading] = useState(true);
 
   const time = useCountdown();
+  const live = useLiveStream();
+const { sermons, status } = useLatestSermons(4);
+
+// A live stream comes first, then the newest sermons, three cards in total
+const videos = [...(live ? [live] : []), ...sermons.filter((s) => s.id !== live?.id)].slice(0, 3);
   const { setBanner } = useOutletContext();
   useEffect(() => {
     setBanner(<HomeBannerContent />);
@@ -333,20 +344,25 @@ export default function Home() {
       </section>
 
       {/* ===== Sermons ===== */}
-      <section className="section">
-        <Reveal as="h2" className="section__title">
-          Watch our latest Sermons
-        </Reveal>
-        <div className="grid grid--3">
-          {SERMONS.map((s, i) => (
-            <Reveal key={i} delay={i * 120} className="sermon-card">
-              {s.youtubeId && (
-                <iframe src={`https://www.youtube.com/embed/${s.youtubeId}`} title={`Sermon ${i + 1}`} allowFullScreen loading="lazy" />
-              )}
-            </Reveal>
-          ))}
-        </div>
-      </section>
+<section className="section">
+  <Reveal as="h2" className="section__title">Watch our latest Sermons</Reveal>
+
+  {status === "error" && !live && (
+    <p className="home-sermons__message">Sermons are unavailable right now. Please check back soon.</p>
+  )}
+
+  <div className="grid grid--3">
+    {status === "loading" && videos.length === 0
+      ? [0, 1, 2].map((i) => <div key={i} className="vc-skeleton" />)
+      : videos.map((v, i) => (
+          <Reveal key={v.id} delay={i * 120}>
+            <VideoCard video={v} />
+          </Reveal>
+        ))}
+  </div>
+</section>
+
+    
 
       {/* ===== Countdown ===== */}
       <section className="section countdown">
@@ -402,6 +418,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+<WhatsAppButton />
+      
     </div>
   );
 }
