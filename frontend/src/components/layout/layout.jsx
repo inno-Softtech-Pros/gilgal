@@ -2,8 +2,10 @@
 import { useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "../header/header";
-import Banner from "../banner/banner";
 import Footer from "../footer/footer";
+
+import Banner from "../banner/banner";
+
 import "./layout.css";
 
 export default function Layout() {
