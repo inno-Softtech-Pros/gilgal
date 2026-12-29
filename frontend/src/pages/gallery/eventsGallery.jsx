@@ -1,7 +1,6 @@
 // frontend/src/pages/gallery/eventsGallery.jsx
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ChevronDown, Search } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 const IMG = "/images/gallery/events";
 
@@ -152,10 +151,39 @@ export const EVENTS = [
         // Bottom row
         [0, 659, 557, 248],
         [581, 659, 324, 248],
-        [929, 659, 441, 248]
-      ]
-    }
-  }
+        [929, 659, 441, 248],
+      ],
+    },
+  },
+  {
+    slug: "church-outings",
+    title: "Church Outings",
+    category: "Outings",
+    cover: "church-outings.jpg",
+    photos: numbered("church-outings", 16), // church-outings-01.jpg ... -16.jpg
+    layout: {
+      width: 1370,
+      height: 1604,
+      tiles: [
+        [0, 0, 441, 386],
+        [465, 0, 324, 170],
+        [813, 0, 209, 170],
+        [1046, 0, 324, 386],
+        [450, 193, 572, 193],
+        [0, 410, 325, 291],
+        [349, 410, 556, 291],
+        [929, 410, 441, 291],
+        [0, 725, 325, 190],
+        [349, 725, 673, 428],
+        [1046, 725, 324, 491],
+        [0, 939, 325, 190],
+        [0, 1153, 325, 291],
+        [349, 1177, 673, 427],
+        [1046, 1240, 324, 364],
+        [0, 1468, 325, 136],
+      ],
+    },
+  },
 ];
 
 export const eventPhotos = ({ title, cover, photos }) =>
@@ -198,10 +226,6 @@ export function PhotoMosaic({ tiles, width, height, photos }) {
     </ul>
   );
 }
-
-// Dropdown options: "All" first, then one option per event box.
-// `value` is the selected event slug ("" means All).
-const EVENT_OPTIONS = [{ slug: "", title: "All" }, ...EVENTS.map(({ slug, title }) => ({ slug, title }))];
 
 // Custom event dropdown: a search bar on top, then All and the event names
 function EventDropdown({ value, onChange }) {
@@ -286,43 +310,17 @@ function EventDropdown({ value, onChange }) {
 }
 
 function EventList() {
-  const [selectedSlug, setSelectedSlug] = useState("");
-  const [query, setQuery] = useState("");
-  const search = query.trim().toLowerCase();
-  const visible = EVENTS.filter((event) => (!selectedSlug || event.slug === selectedSlug) && event.title.toLowerCase().includes(search));
-
   return (
-    <>
-      <div className="events-controls">
-        <EventDropdown value={selectedSlug} onChange={setSelectedSlug} />
-
-        <label className="events-search">
-          <Search size={28} strokeWidth={2} aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search here..."
-            aria-label="Search events"
-          />
-        </label>
-      </div>
-
-      {visible.length > 0 ? (
-        <ul className="events-grid">
-          {visible.map(({ slug, title, cover }) => (
-            <li key={slug} className="event-card">
-              <Link to={`/gallery/events/${slug}`}>
-                {cover ? <img src={`${IMG}/${cover}`} alt="" loading="lazy" /> : <span className="event-card__placeholder" />}
-                <span className="event-card__title">{title}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="gallery-grid__empty">No events found.</p>
-      )}
-    </>
+    <ul className="events-grid">
+      {EVENTS.map(({ slug, title, cover }) => (
+        <li key={slug} className="event-card">
+          <Link to={`/gallery/events/${slug}`}>
+            {cover ? <img src={`${IMG}/${cover}`} alt="" loading="lazy" /> : <span className="event-card__placeholder" />}
+            <span className="event-card__title">{title}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 

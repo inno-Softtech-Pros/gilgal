@@ -25,9 +25,11 @@
 }
 
 .leadership__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(14px, 2vw, 28px);
+  --gap: clamp(14px, 2vw, 28px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
 }
 
 .leader-card {
@@ -39,6 +41,8 @@
   border: 1px solid hsla(211, 20%, 44%, 0.25);
   border-radius: 16px;
   box-shadow: 0 4px 14px hsla(209, 77%, 23%, 0.08);
+  box-sizing: border-box;
+  width: calc((100% - 2 * var(--gap)) / 3);
   text-align: center;
   transition: transform 0.2s, box-shadow 0.2s;
 }
@@ -50,12 +54,13 @@
 
 /* Grey circle shows when a member has no photo yet */
 .leader-card__avatar {
-  width: clamp(80px, 18vw, 200px);
+  width: clamp(90px, 16vw, 200px);
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
   background: hsl(9, 4%, 69%);
   border: 1px solid hsla(234, 40%, 24%, 0.15);
+  flex-shrink: 0;
 }
 
 .leader-card__avatar img {
@@ -69,7 +74,7 @@
 .leader-card__name {
   margin: clamp(12px, 1.6vw, 20px) 0 4px;
   color: var(--l-name);
-  font-size: clamp(14px, 1.7vw, 22px);
+  font-size: clamp(14px, 1.6vw, 22px);
   font-weight: 700;
 }
 
@@ -77,6 +82,7 @@
   margin: 0;
   color: var(--l-gold);
   font-size: clamp(11px, 1.2vw, 16px);
+  line-height: 1.4;
 }
 
 /* ---------- Our Leadership band ---------- */
@@ -108,13 +114,13 @@
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 700px) {
-  .leadership__grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 900px) {
+  .leader-card {
+    width: calc((100% - var(--gap)) / 2);
   }
 
   .leader-card__avatar {
-    width: clamp(110px, 34vw, 190px);
+    width: clamp(110px, 30vw, 190px);
   }
 
   .leader-card__name {
@@ -127,7 +133,7 @@
 }
 
 @media (max-width: 440px) {
-  .leadership__grid {
-    grid-template-columns: 1fr;
+  .leader-card {
+    width: 100%;
   }
 }
