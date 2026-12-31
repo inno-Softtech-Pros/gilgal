@@ -629,7 +629,7 @@
   margin-right: 8px;
   font-size: clamp(14px, 1.2vw, 17px);
   font-weight: 700;
-  color: #0d3b66;
+  color: hsl(209, 77%, 23%);
 }
 
 .home-ocl-app__download img {

@@ -7,7 +7,14 @@ import "./header.css";
 // [label, path, optional dropdown items]
 const LINKS = [
   ["Home", "/home"],
-  ["About Us", "/about-us", [["Our Journey", "/about-us/journey"], ["Leadership", "/about-us/leadership"]]],
+  [
+    "About Us",
+    "/about-us",
+    [
+      ["Our Journey", "/about-us/journey"],
+      ["Leadership", "/about-us/leadership"]
+    ]
+  ],
   ["Events", "/events"],
   ["Media", "/media"],
   ["Blogs", "/blogs"],
@@ -119,6 +126,9 @@ export default function Header({ backgroundImage, title, subtitle }) {
                 </NavLink>
               )
             )}
+            <NavLink className="hd-give-button" to="/donations" onClick={closeMenu}>
+              Give
+            </NavLink>
           </nav>
         </div>
 

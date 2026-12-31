@@ -15,9 +15,9 @@ import Leadership from "../pages/about-us/leadership";
 
 import Gallery from "../pages/gallery/gallery";
 
-import Give from "../pages/give/give";
-
 import Contact from "../pages/contact-us/contact";
+
+import Give from "../pages/give/give";
 
 import ComingSoon from "../pages/coming-soon/comingSoon";
 import NotFound from "../pages/not-found/notFound";
@@ -46,11 +46,11 @@ export default function AppRoutes() {
         <Route path="/gallery/:tab" element={<Gallery />} />
         <Route path="/gallery/:tab/:eventSlug" element={<Gallery />} />
 
-        {/* Give */}
-        <Route path="/donations" element={<Give />} />
-
         {/* Contact */}
         <Route path="/contact-us" element={<Contact />} />
+
+        {/* Give */}
+        <Route path="/donations" element={<Give />} />
       </Route>
 
       <Route path="/coming-soon" element={<ComingSoon />} />

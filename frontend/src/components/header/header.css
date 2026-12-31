@@ -195,6 +195,24 @@
 }
 
 /* ---------- Buttons / top bar ---------- */
+.hd-give-button {
+  margin-left: 3px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: hsl(42, 81%, 54%);
+  color: hsl(219, 70%, 21%);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 7px 20px hsla(42, 81%, 54%, 0.24);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.hd-give-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px hsla(42, 81%, 54%, 0.36);
+}
+
 .hd-topbar {
   position: absolute;
   top: 20px;
@@ -263,7 +281,8 @@
     text-decoration: none;
  }
   .hd-dropdown-menu,
-  .hd-dropdown-toggle svg {
+  .hd-dropdown-toggle svg,
+  .hd-give-button {
     transition: none;
   }
 }
@@ -382,6 +401,12 @@
   .hd-dropdown-item {
     padding: 12px 14px;
     font-size: 14px;
+    border-radius: 8px;
+  }
+
+  .hd-give-button {
+    margin: 4px 0 0;
+    text-align: center;
     border-radius: 8px;
   }
 
