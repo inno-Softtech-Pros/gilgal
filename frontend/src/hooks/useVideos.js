@@ -1,11 +1,10 @@
 // frontend/src/hooks/useVideos.js
 import { useEffect, useState } from "react";
 
-const API_URL = import.meta.env.VITE_API_URL; // e.g. https://msofreinxb.execute-api.us-east-1.amazonaws.com
+const API_URL = import.meta.env.VITE_API_URL;
 const LIVE_REFRESH_MS = 2 * 60 * 1000; // look for a live stream every 2 minutes
 
 /* ---------- Helpers ---------- */
-
 // "Stones to Sight I Rev. Denny Sam I Gilgal AG Worship Centre I Bangalore" -> "Stones to Sight"
 const cleanTitle = (raw = "") => {
   const parts = raw.split(/\s+[I|]\s+/);
@@ -13,8 +12,7 @@ const cleanTitle = (raw = "") => {
 };
 
 // "youtube#abc123" -> "abc123"
-const videoIdOf = (item) =>
-  String(item.platformId || item.videoId || item.id || "").replace(/^youtube#/, "");
+const videoIdOf = (item) => String(item.platformId || item.videoId || item.id || "").replace(/^youtube#/, "");
 
 const toList = (json) => {
   if (Array.isArray(json)) return json;
@@ -37,7 +35,7 @@ const toVideo = (item, live = false) => {
     date: item.publishedAt || item.date || item.actualStartTime || "",
     duration: item.duration || "",
     videoUrl: item.contentUrl || item.videoUrl || `https://www.youtube.com/watch?v=${id}`,
-    live,
+    live
   };
 };
 

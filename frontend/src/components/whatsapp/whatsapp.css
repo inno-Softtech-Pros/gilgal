@@ -33,8 +33,6 @@
 }
 
 .wa-icon {
-  width: 28px;
-  height: 28px;
   flex: none;
 }
 
@@ -65,14 +63,28 @@
 }
 
 @keyframes wa-pulse {
-  0% { transform: scale(1); opacity: 0.7; }
-  100% { transform: scale(1.35); opacity: 0; }
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .wa-button,
-  .wa-label { transition: none; }
-  .wa-button::after { animation: none; display: none; }
+  .wa-label {
+    transition: none;
+  }
+
+  .wa-button::after {
+    animation: none;
+    display: none;
+  }
 }
 
 @media (max-width: 600px) {
@@ -83,5 +95,7 @@
     padding: 0 13px;
   }
 
-  .wa-label { display: none; }
+  .wa-label {
+    display: none;
+  }
 }

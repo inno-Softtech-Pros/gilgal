@@ -1,4 +1,4 @@
-/* Sizes are the 1440px design values, scaled with clamp() for smaller screens */
+/* frontend/src/pages/contact-us/contact.css */
 .contact {
   --blue: #0d3b66;
   --ink: #252a57;
@@ -138,7 +138,7 @@
 }
 
 /* thin divider between the tabs that are not selected */
-.contact-tab + .contact-tab::before {
+.contact-tab+.contact-tab::before {
   content: "";
   position: absolute;
   left: 0;
@@ -148,7 +148,7 @@
 }
 
 .contact-tab[aria-selected="true"]::before,
-.contact-tab[aria-selected="true"] + .contact-tab::before {
+.contact-tab[aria-selected="true"]+.contact-tab::before {
   display: none;
 }
 
@@ -173,7 +173,7 @@
   grid-column: 1 / -1;
 }
 
-.contact-field > span {
+.contact-field>span {
   font-size: clamp(14px, 1.2vw, 17px);
   font-weight: 700;
   color: var(--navy);
@@ -215,7 +215,8 @@
   display: flex;
   align-items: center;
   gap: clamp(10px, 1vw, 14px);
-  margin-top: clamp(-12px, -0.8vw, -4px); /* sits closer to the box above */
+  margin-top: clamp(-12px, -0.8vw, -4px);
+  /* sits closer to the box above */
   cursor: pointer;
   font-size: clamp(13px, 1.1vw, 16px);
   font-weight: 700;
@@ -355,7 +356,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.8); /* tones down bright photos */
+  filter: brightness(0.8);
+  /* tones down bright photos */
 }
 
 .area-card__body {
@@ -368,13 +370,11 @@
   gap: clamp(10px, 1.4vw, 20px);
   padding: 0 clamp(12px, 1.8vw, 26px) clamp(14px, 2.3vw, 33px);
   /* strong dark gradient from the bottom so the name stays readable on any photo */
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.6) 35%,
-    rgba(0, 0, 0, 0.15) 65%,
-    transparent 100%
-  );
+  background: linear-gradient(to top,
+      rgba(0, 0, 0, 0.85) 0%,
+      rgba(0, 0, 0, 0.6) 35%,
+      rgba(0, 0, 0, 0.15) 65%,
+      transparent 100%);
   color: #fff;
 }
 

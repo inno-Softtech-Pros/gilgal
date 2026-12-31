@@ -5,7 +5,7 @@ import "./journey.css";
 
 const FEATURE_HEADER = {
   backgroundImage: "/images/heroes/about-us-hero.jpg",
-  title: "Our Journey",
+  title: "Our Journey"
 };
 
 /* ---------- Image paths (put these files in /public/images) ---------- */
