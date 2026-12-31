@@ -1,39 +1,51 @@
 // frontend/src/pages/home/home.jsx
 import { useEffect, useRef, useState } from "react";
+import WhatsAppButton from "../../components/whatsapp/whatsapp";
+
+
+
+import VideoCard from "./videoCard";
+import { useLatestSermons, useLiveStream } from "../../hooks/useVideos";
 import { useOutletContext } from "react-router-dom";
 // import { CalendarDays, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { publicApiClient } from "../../config/axios";
 import { PUBLIC_ENDPOINTS } from "../../services/apiEndpoints";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
+import { HiOutlineUserGroup } from "react-icons/hi2";
+import { FaHandsClapping, FaBookBible } from "react-icons/fa6";
 import "./home.css";
 
 const FEATURE_HEADER = {
   backgroundImage: "/images/heroes/home-hero.jpg",
   title: "Home",
-  subtitle: "Welcome to our church!"
+  subtitle: "Welcome to Gilgal AG church!"
 };
 
 /* ---------- Image paths (put these files in /public/images) ---------- */
 const IMG = {
-  intro1: "/images/home/intro-1.png",
-  intro2: "/images/about/bible.jpg",
-  pastor: "/images/heroes/about-us-hero.jpg",
+  intro1: "/images/home/intro-1.jpg",
+  intro2: "/images/home/intro-2.jpg",
+  pastor: "/images/home/pastor.jpg",
   phone: "/images/ocl-app/app-phone.png",
   appStore: "/images/ocl-app/app-store.png",
-  playStore: "/images/ocl-app/google-play.png"
+  playStore: "/images/ocl-app/google-play.png",
 };
+
+// OurChurchLink app store pages
+const APP_STORE_URL = "https://apps.apple.com/us/app/our-churchlink/id6754268856";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ourchurchlink";
 
 /* ---------- Static data ---------- */
 const INFO = [
-  { icon: "🕘", title: "Sunday Service", text: "9:00 AM - 11:00 AM" },
+  { icon: "🕘", title: "Sunday Service", text: "9:30 AM - 11:30 AM" },
   { icon: "📍", title: "Location", text: "Singasandra, Bangalore" },
   { icon: "👥", title: "Join Our Community", text: "All Are Welcome" }
 ];
 
 const QUICK_CARDS = [
-  { icon: "📖", title: "Daily Devotion", text: "Read Today", tone: "pink" },
-  { icon: "✨", title: "Motivation", text: "Get Inspired", tone: "blue" },
-  { icon: "📜", title: "Scripture", text: "Explore Word", tone: "green" }
+  { img: "/images/home/devotion.jpg", title: "Daily Devotion" },
+  { img: "/images/home/motivation.jpg", title: "Motivation" },
+  { img: "/images/home/scripture.jpg", title: "Scriptures" }
 ];
 
 const BELIEFS = [
@@ -56,21 +68,21 @@ const BELIEFS = [
 
 const EXPECT = [
   {
-    icon: "🫂",
+    icon: HiOutlineUserGroup,   // was "🫂"
     text: "Come as you are! We have a relaxed, welcoming environment where you can feel comfortable being yourself."
   },
   {
-    icon: "🙌",
+    icon: FaHandsClapping,   // was "👏"
     text: "Our worship is contemporary and heartfelt, designed to help you connect with God in a meaningful way."
   },
   {
-    icon: "✝️",
+    icon: FaBookBible,   // was "📖"
     text: "Messages that apply biblical truth to everyday living, helping you grow in your faith and relationship with God."
   }
 ];
 
 // Add a youtubeId to show a video, leave it empty for a placeholder card
-const SERMONS = [{ youtubeId: "" }, { youtubeId: "" }, { youtubeId: "" }];
+// const SERMONS = [{ youtubeId: "" }, { youtubeId: "" }, { youtubeId: "" }];
 
 const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MONTH_NAMES = [
@@ -200,6 +212,11 @@ export default function Home() {
   const [eventsLoading, setEventsLoading] = useState(true);
 
   const time = useCountdown();
+  const live = useLiveStream();
+const { sermons, status } = useLatestSermons(4);
+
+// A live stream comes first, then the newest sermons, three cards in total
+const videos = [...(live ? [live] : []), ...sermons.filter((s) => s.id !== live?.id)].slice(0, 3);
   const { setBanner } = useOutletContext();
   useEffect(() => {
     setBanner(<HomeBannerContent />);
@@ -287,7 +304,9 @@ export default function Home() {
             Our Pastor
           </h2>
           <p>
-            Welcome to Gilgal AG! I'm so glad you're here visiting our website. Whether you're searching for a church home, or simply
+            Welcome to Gilgal AG! 
+            <br />
+            I'm so glad you're here visiting our website. Whether you're searching for a church home, or simply
             curious, I believe it's not by accident that you've landed here. We opened our home in Bangalore as a place of worship in 1996.
             Since then, the Holy Spirit has faithfully led us in establishing Gilgal AG Church.
           </p>
@@ -311,6 +330,7 @@ export default function Home() {
             <Reveal key={b.title} delay={i * 120} className={`home-belief-card home-tone-${b.tone}`}>
               <p>{b.text}</p>
               <h3>{b.title}</h3>
+              <p>{b.text}</p>
             </Reveal>
           ))}
         </div>
@@ -401,6 +421,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+<WhatsAppButton />
+      
     </div>
   );
 }

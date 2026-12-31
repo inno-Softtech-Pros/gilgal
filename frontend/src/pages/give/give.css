@@ -1,0 +1,75 @@
+/* frontend/src/pages/give/give.css */
+.give {
+  padding: clamp(40px, 5vw, 72px) 20px;
+  background: #fffdf8;
+  color: #252a57;
+}
+
+.give__heading {
+  margin: 0 0 40px;
+  text-align: center;
+  font-size: clamp(20px, 2.2vw, 30px);
+  color: #0d3b66;
+}
+
+.give__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.give-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 24px;
+  background: #fff;
+  border: 2px solid #ece8dc;
+  border-radius: 20px;
+}
+
+.give-card h3 {
+  margin: 0 0 20px;
+  font-size: 17px;
+  color: #0d3b66;
+}
+
+.give-card ul {
+  align-self: stretch;
+  margin: 0 0 20px;
+  padding-left: 18px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.give-card__qr {
+  width: min(220px, 100%);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.give-card__upi {
+  margin: 16px 0 24px;
+}
+
+.give-card__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #e6b325;
+  color: #0d3b66;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .give__grid {
+    grid-template-columns: 1fr;
+  }
+}

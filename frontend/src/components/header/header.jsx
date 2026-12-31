@@ -7,7 +7,7 @@ import "./header.css";
 // [label, path, optional dropdown items]
 const LINKS = [
   ["Home", "/home"],
-  ["About Us", "/about-us", [["Our Journey", "/about-us/journey"]]],
+  ["About Us", "/about-us", [["Our Journey", "/about-us/journey"], ["Leadership", "/about-us/leadership"]]],
   ["Events", "/events"],
   ["Media", "/media"],
   ["Blogs", "/blogs"],
@@ -88,12 +88,9 @@ export default function Header({ backgroundImage, title, subtitle }) {
     <header className="hd-main" style={backgroundImage ? { "--hd-background-image": `url("${backgroundImage}")` } : undefined}>
       <div className="hd-overlay" />
       <div className="hd-container">
-        <NavLink className="hd-logo-box" to="/home" aria-label="Gilgal AG home">
-          <img
-            className="hd-logo-img"
-            src="/images/logos/gagiwc_logo_white-text_transp-bg.png"
-            alt="Gilgal AG International Worship Centre"
-          />
+        <NavLink className="hd-logo-box" to="/home" aria-label="Gilgal AG International Worship Center home">
+          <img className="hd-logo-img" src="/images/logos/gagiwc_logo_white-text_transp-bg.png" alt="" />
+          <span className="hd-logo-text">Gilgal AG International Worship Center</span>
         </NavLink>
 
         <button
@@ -126,7 +123,6 @@ export default function Header({ backgroundImage, title, subtitle }) {
         </div>
 
         <div className="hd-feature-copy" aria-hidden="true">
-          {title && <span className="hd-eyebrow">Gilgal AG Church</span>}
           {title && <h1>{title}</h1>}
           {subtitle && <p className="hd-subtitle">{subtitle}</p>}
         </div>
