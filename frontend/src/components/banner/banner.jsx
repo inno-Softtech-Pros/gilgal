@@ -10,8 +10,8 @@ export default function Banner({ children }) {
 
   return (
     <div className="banner">
-      <div className="banner__content">{children}</div>
-      <button type="button" className="banner__close" onClick={() => setDismissed(true)} aria-label="Close banner">
+      <div className="banner-section">{children}</div>
+      <button type="button" className="banner-section_close" onClick={() => setDismissed(true)} aria-label="Close banner">
         <X size={18} />
       </button>
     </div>

@@ -10,31 +10,29 @@
   height: 58px;
   padding: 0 15px;
   border-radius: 999px;
-  background: #25d366;
-  color: #fff;
+  background: hsl(142, 70%, 49%);
+  color: hsl(0, 0%, 100%);
   font-family: "Quicksand", "Segoe UI", sans-serif;
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 10px 28px hsla(0, 0%, 0%, 0.28);
   transition: transform 0.2s ease, box-shadow 0.2s ease, gap 0.2s ease;
 }
 
 .wa-button:hover,
 .wa-button:focus-visible {
   transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+  box-shadow: 0 14px 32px hsla(0, 0%, 0%, 0.34);
   gap: 10px;
 }
 
 .wa-button:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid hsl(0, 0%, 100%);
   outline-offset: 3px;
 }
 
 .wa-icon {
-  width: 28px;
-  height: 28px;
   flex: none;
 }
 
@@ -59,20 +57,34 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  border: 2px solid #25d366;
+  border: 2px solid hsl(142, 70%, 49%);
   animation: wa-pulse 2.4s ease-out infinite;
   pointer-events: none;
 }
 
 @keyframes wa-pulse {
-  0% { transform: scale(1); opacity: 0.7; }
-  100% { transform: scale(1.35); opacity: 0; }
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .wa-button,
-  .wa-label { transition: none; }
-  .wa-button::after { animation: none; display: none; }
+  .wa-label {
+    transition: none;
+  }
+
+  .wa-button::after {
+    animation: none;
+    display: none;
+  }
 }
 
 @media (max-width: 600px) {
@@ -83,5 +95,7 @@
     padding: 0 13px;
   }
 
-  .wa-label { display: none; }
+  .wa-label {
+    display: none;
+  }
 }

@@ -1,4 +1,6 @@
 // frontend/src/pages/give/give.jsx
+
+// TODO: Fetch data for this page from backend instead.
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import useFeatureHeader from "../../hooks/useFeatureHeader";

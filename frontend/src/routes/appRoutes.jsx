@@ -1,11 +1,13 @@
 // frontend/src/routes/appRoutes.jsx
 import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "../components/layout/layout";
-import ProtectedRoute from "./protectedRoute";
 
 import Home from "../pages/home/home";
 import Events from "../pages/calendar/calendar";
 import Media from "../pages/media/media";
+
+import Blogs from "../pages/blogs/blogs";
+import BlogView from "../pages/blogs/view/blogView";
 
 import About from "../pages/about-us/about";
 import Journey from "../pages/about-us/journey";
@@ -13,7 +15,7 @@ import Leadership from "../pages/about-us/leadership";
 
 import Gallery from "../pages/gallery/gallery";
 
-import Contact from "../pages/Contact/contact";
+import Contact from "../pages/contact-us/contact";
 
 import Give from "../pages/give/give";
 
@@ -29,6 +31,10 @@ export default function AppRoutes() {
         <Route path="/home" element={<Home />} />
         <Route path="/events" element={<Events />} />
         <Route path="/media" element={<Media />} />
+
+        {/* Blogs */}
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/blogs/:id" element={<BlogView />} />
 
         {/* About Us */}
         <Route path="/about-us" element={<About />} />
@@ -46,15 +52,6 @@ export default function AppRoutes() {
         {/* Give */}
         <Route path="/donations" element={<Give />} />
       </Route>
-
-      <Route
-        path="/donations"
-        element={
-          <ProtectedRoute>
-            <ComingSoon />
-          </ProtectedRoute>
-        }
-      />
 
       <Route path="/coming-soon" element={<ComingSoon />} />
       <Route path="*" element={<NotFound />} />

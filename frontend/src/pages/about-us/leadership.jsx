@@ -1,12 +1,11 @@
 // frontend/src/pages/about-us/leadership.jsx
 import { useEffect } from "react";
-// import apiClient from "../../config/axios";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
 import "./leadership.css";
 
 const FEATURE_HEADER = {
   backgroundImage: "/images/heroes/about-us-hero.jpg",
-  title: "Leadership Team",
+  title: "Leadership"
 };
 
 /* ---------- Image paths (put these files in /public/images) ---------- */
@@ -22,11 +21,11 @@ const TEAM = [
   { name: "Terrin & Jocelyn", role: "Youth Ministry Leader", photo: "terrin-jocelyn.jpg", position: "52% center" },
   { name: "Gladsy Denny", role: "Women's Ministry Leader", photo: "gladsy-denny.jpg", position: "46% 21%", zoom: 1.15 },
   { name: "Ann Susan Mathew", role: "Children's Ministry Leader", photo: "ann-susan.jpg", position: "center" },
-  { name: "Philips Mathew", role: "Worship Ministry Leader", photo:"philips-mathew.jpg", position: "center left", zoom: 1.2 },
-  { name: "Aji G Kurien", role: "Prayer Ministry Coordinator",photo: "aji_kurien.jpg", position: "center top" },
+  { name: "Philips Mathew", role: "Worship Ministry Leader", photo: "philips-mathew.jpg", position: "center left", zoom: 1.2 },
+  { name: "Aji G Kurien", role: "Prayer Ministry Coordinator", photo: "aji_kurien.jpg", position: "center top" },
   { name: "Rejoice Daniel John", role: "Media Ministry Leader", photo: "rejoice-daniel.jpg", position: "center" },
   { name: "Johnson & Megha", role: "Facilities & Maintenance Team Leaders", photo: "br_johnson _sis_megha.jpg", position: "center" },
-  { name: "Linette John", role: "Counselling Team Leader", photo: "linette-john.jpg", position: "center" },
+  { name: "Linette John", role: "Counselling Team Leader", photo: "linette-john.jpg", position: "center" }
 ];
 
 export default function Leadership() {
@@ -53,7 +52,7 @@ export default function Leadership() {
                     loading="lazy"
                     style={{
                       objectPosition: position,
-                      transform: zoom ? `scale(${zoom})` : undefined,
+                      transform: zoom ? `scale(${zoom})` : undefined
                     }}
                   />
                 )}

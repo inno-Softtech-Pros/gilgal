@@ -59,7 +59,7 @@
   gap: 4px;
   padding: 7px;
   border: 1px solid hsla(0, 0%, 100%, 0.18);
-  border-radius: 999px;
+  border-radius: 100px;
   background: hsla(216, 72%, 11%, 0.46);
   box-shadow: 0 12px 40px hsla(219, 74%, 6%, 0.18);
   backdrop-filter: blur(14px);
@@ -73,7 +73,7 @@
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
-  border-radius: 999px;
+  border-radius: 100px;
   transition: color .2s ease, background .2s ease;
 }
 

@@ -1,4 +1,4 @@
-/* Sizes are the 1440px design values, scaled with clamp() for smaller screens */
+/* frontend/src/pages/contact-us/contact.css */
 .contact {
   --blue: #0d3b66;
   --ink: #252a57;
@@ -85,7 +85,7 @@
   background: #3a3530 center / cover no-repeat;
   text-align: center;
   color: #fff;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 6px hsla(0, 0%, 0%, 0.5);
 }
 
 .contact-welcome h2 {
@@ -134,11 +134,11 @@
 
 .contact-tab[aria-selected="true"] {
   background: #ead5a3;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 6px 12px hsla(0, 0%, 0%, 0.12);
 }
 
 /* thin divider between the tabs that are not selected */
-.contact-tab + .contact-tab::before {
+.contact-tab+.contact-tab::before {
   content: "";
   position: absolute;
   left: 0;
@@ -148,7 +148,7 @@
 }
 
 .contact-tab[aria-selected="true"]::before,
-.contact-tab[aria-selected="true"] + .contact-tab::before {
+.contact-tab[aria-selected="true"]+.contact-tab::before {
   display: none;
 }
 
@@ -173,7 +173,7 @@
   grid-column: 1 / -1;
 }
 
-.contact-field > span {
+.contact-field>span {
   font-size: clamp(14px, 1.2vw, 17px);
   font-weight: 700;
   color: var(--navy);
@@ -215,7 +215,8 @@
   display: flex;
   align-items: center;
   gap: clamp(10px, 1vw, 14px);
-  margin-top: clamp(-12px, -0.8vw, -4px); /* sits closer to the box above */
+  margin-top: clamp(-12px, -0.8vw, -4px);
+  /* sits closer to the box above */
   cursor: pointer;
   font-size: clamp(13px, 1.1vw, 16px);
   font-weight: 700;
@@ -366,15 +367,12 @@
   justify-content: flex-end;
   align-items: stretch;
   gap: clamp(10px, 1.4vw, 20px);
-  padding: 0 clamp(12px, 1.8vw, 26px) clamp(14px, 2.3vw, 33px);
-  /* strong dark gradient from the bottom so the name stays readable on any photo */
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.6) 35%,
-    rgba(0, 0, 0, 0.15) 65%,
-    transparent 100%
-  );
+  padding: 0 clamp(12px, 1.8vw, 26px) clamp(14px, 2.3vw, 33px); /* strong dark gradient from the bottom so the name stays readable on any photo */
+  background: linear-gradient(to top,
+      hsla(0, 0%, 0%, 0.85) 0%,
+      hsla(0, 0%, 0%, 0.6) 35%,
+      hsla(0, 0%, 0%, 0.15) 65%,
+      transparent 100%);
   color: #fff;
 }
 
@@ -383,8 +381,7 @@
   font-size: clamp(15px, 1.9vw, 28px);
   line-height: 1.25;
   text-align: left;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
-  /* never split a word across lines (fixes "Whitefiel / d &") */
+  text-shadow: 0 2px 8px hsla(0, 0%, 0%, 0.7); /* never split a word across lines (fixes "Whitefiel / d &") */
   word-break: normal;
   overflow-wrap: normal;
   hyphens: none;
@@ -405,7 +402,7 @@
 }
 
 .area-card__more:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: hsla(0, 0%, 100%, 0.22);
 }
 
 /* Back */
@@ -425,7 +422,7 @@
 .area-card__back .area-card__back-title {
   text-align: center;
   padding-bottom: clamp(8px, 1vw, 14px);
-  border-bottom: 2px solid rgba(230, 179, 37, 0.8);
+  border-bottom: 2px solid hsla(44, 79%, 52%, 0.8);
   text-shadow: none;
 }
 
@@ -444,7 +441,7 @@
   width: clamp(32px, 3.2vw, 46px);
   height: clamp(32px, 3.2vw, 46px);
   border-radius: 50%;
-  background: rgba(230, 179, 37, 0.2);
+  background: hsla(44, 79%, 52%, 0.2);
   color: #e6b325;
 }
 

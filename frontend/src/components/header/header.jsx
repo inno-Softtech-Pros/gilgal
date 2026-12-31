@@ -7,9 +7,17 @@ import "./header.css";
 // [label, path, optional dropdown items]
 const LINKS = [
   ["Home", "/home"],
-  ["About Us", "/about-us", [["Our Journey", "/about-us/journey"], ["Leadership", "/about-us/leadership"]]],
+  [
+    "About Us",
+    "/about-us",
+    [
+      ["Our Journey", "/about-us/journey"],
+      ["Leadership", "/about-us/leadership"]
+    ]
+  ],
   ["Events", "/events"],
   ["Media", "/media"],
+  ["Blogs", "/blogs"],
   ["Gallery", "/gallery"],
   ["Contact", "/contact-us"]
 ];
@@ -81,7 +89,6 @@ function NavDropdown({ label, path, items, onNavigate }) {
 
 export default function Header({ backgroundImage, title, subtitle }) {
   const [menuOpen, setMenuOpen] = useState(false);
-
   const closeMenu = () => setMenuOpen(false);
 
   return (

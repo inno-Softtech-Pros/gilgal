@@ -1,16 +1,13 @@
 // frontend/src/pages/home/home.jsx
 import { useEffect, useRef, useState } from "react";
-import WhatsAppButton from "../../components/whatsapp/whatsapp";
-
-
-
-import VideoCard from "./videoCard";
-import { useLatestSermons, useLiveStream } from "../../hooks/useVideos";
 import { useOutletContext } from "react-router-dom";
-import apiClient from "../../config/axios";
+import { BookOpen, Clock, HandHeart, MapPin, UsersRound, UserRoundGroup } from "lucide-react";
+import { publicApiClient } from "../../config/axios";
+import { PUBLIC_ENDPOINTS } from "../../services/apiEndpoints";
 import useFeatureHeader from "../../hooks/useFeatureHeader";
-import { HiOutlineUserGroup } from "react-icons/hi2";
-import { FaHandsClapping, FaBookBible } from "react-icons/fa6";
+import { useLatestSermons, useLiveStream } from "../../hooks/useVideos";
+import VideoCard from "./videoCard";
+import WhatsAppButton from "../../components/whatsapp/whatsapp";
 import "./home.css";
 
 const FEATURE_HEADER = {
@@ -26,7 +23,7 @@ const IMG = {
   pastor: "/images/home/pastor.jpg",
   phone: "/images/ocl-app/app-phone.png",
   appStore: "/images/ocl-app/app-store.png",
-  playStore: "/images/ocl-app/google-play.png",
+  playStore: "/images/ocl-app/google-play.png"
 };
 
 // OurChurchLink app store pages
@@ -35,9 +32,9 @@ const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ourchu
 
 /* ---------- Static data ---------- */
 const INFO = [
-  { icon: "🕘", title: "Sunday Service", text: "9:30 AM - 11:30 AM" },
-  { icon: "📍", title: "Location", text: "Singasandra, Bangalore" },
-  { icon: "👥", title: "Join Our Community", text: "All Are Welcome" }
+  { icon: Clock, title: "Sunday Service", text: "9:30 AM - 11:30 AM" },
+  { icon: MapPin, title: "Location", text: "Singasandra, Bangalore" },
+  { icon: UserRoundGroup, title: "Join Our Community", text: "All Are Welcome" }
 ];
 
 const QUICK_CARDS = [
@@ -66,21 +63,18 @@ const BELIEFS = [
 
 const EXPECT = [
   {
-    icon: HiOutlineUserGroup,   // was "🫂"
+    icon: UsersRound,
     text: "Come as you are! We have a relaxed, welcoming environment where you can feel comfortable being yourself."
   },
   {
-    icon: FaHandsClapping,   // was "👏"
+    icon: HandHeart,
     text: "Our worship is contemporary and heartfelt, designed to help you connect with God in a meaningful way."
   },
   {
-    icon: FaBookBible,   // was "📖"
+    icon: BookOpen,
     text: "Messages that apply biblical truth to everyday living, helping you grow in your faith and relationship with God."
   }
 ];
-
-// Add a youtubeId to show a video, leave it empty for a placeholder card
-// const SERMONS = [{ youtubeId: "" }, { youtubeId: "" }, { youtubeId: "" }];
 
 const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MONTH_NAMES = [
@@ -105,7 +99,6 @@ const formatEventDate = (dateStr) => {
 };
 
 /* ---------- Hooks ---------- */
-
 // Adds the "is-visible" class when an element scrolls into view
 function useReveal() {
   const ref = useRef(null);
@@ -135,7 +128,7 @@ function useReveal() {
 function Reveal({ as: Tag = "div", delay = 0, className = "", children, ...rest }) {
   const ref = useReveal();
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }} {...rest}>
+    <Tag ref={ref} className={`home-reveal ${className}`} style={{ transitionDelay: `${delay}ms` }} {...rest}>
       {children}
     </Tag>
   );
@@ -174,30 +167,32 @@ const pad = (n) => String(n).padStart(2, "0");
 
 function HomeBannerContent() {
   return (
-    <section className="ocl-app">
-      <Reveal className="ocl-app__text">
-        <h2>
-          Experience faith at your fingertips: Introducing <em>OurChurchLink App!</em>
-        </h2>
-        <p>
-          Stay spiritually anchored wherever life takes you. Experience uninterrupted connection to Gilgal AG: stream live services with
-          real-time prayer chat, receive dawn devotion, also access pastor sermon notes offline anytime.
-        </p>
-        <div className="ocl-app__download">
-          <span>DOWNLOAD NOW</span>
-          <a href="#" aria-label="Download on the App Store">
-            <img src={IMG.appStore} alt="App Store" />
-          </a>
-          <a href="#" aria-label="Get it on Google Play">
-            <img src={IMG.playStore} alt="Google Play" />
-          </a>
-        </div>
-      </Reveal>
-      <Reveal className="ocl-app__phone" delay={150}>
-        <div className="ocl-app__circle">
-          <img src={IMG.phone} alt="OurChurchLink app preview" />
-        </div>
-      </Reveal>
+    <section className="home-banner-content">
+      <div className="home-ocl-app">
+        <Reveal className="home-ocl-app__text">
+          <h2>
+            Experience faith at your fingertips: Introducing <em>OurChurchLink App!</em>
+          </h2>
+          <p>
+            Stay spiritually anchored wherever life takes you. Experience uninterrupted connection to Gilgal AG: stream live services with
+            real-time prayer chat, receive dawn devotion, also access pastor sermon notes offline anytime.
+          </p>
+          <div className="home-ocl-app__download">
+            <span>DOWNLOAD NOW</span>
+            <a href={APP_STORE_URL} aria-label="Download on the App Store">
+              <img src={IMG.appStore} alt="App Store" />
+            </a>
+            <a href={PLAY_STORE_URL} aria-label="Get it on Google Play">
+              <img src={IMG.playStore} alt="Google Play" />
+            </a>
+          </div>
+        </Reveal>
+        <Reveal className="home-ocl-app__phone" delay={150}>
+          <div className="home-ocl-app__circle">
+            <img src={IMG.phone} alt="OurChurchLink app preview" />
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }
@@ -209,10 +204,10 @@ export default function Home() {
 
   const time = useCountdown();
   const live = useLiveStream();
-const { sermons, status } = useLatestSermons(4);
+  const { sermons, status } = useLatestSermons(4);
 
-// A live stream comes first, then the newest sermons, three cards in total
-const videos = [...(live ? [live] : []), ...sermons.filter((s) => s.id !== live?.id)].slice(0, 3);
+  // A live stream comes first, then the newest sermons, three cards in total
+  const videos = [...(live ? [live] : []), ...sermons.filter((s) => s.id !== live?.id)].slice(0, 3);
   const { setBanner } = useOutletContext();
   useEffect(() => {
     setBanner(<HomeBannerContent />);
@@ -222,18 +217,13 @@ const videos = [...(live ? [live] : []), ...sermons.filter((s) => s.id !== live?
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const today = new Date();
-        const startDate = today.toISOString().split("T")[0];
-        const future = new Date(today);
-        future.setDate(future.getDate() + 90);
-        const endDate = future.toISOString().split("T")[0];
+        const today = new Date().toISOString().split("T")[0];
 
-        const res = await apiClient.get("/calendar", {
-          params: { startDate, endDate, status: "scheduled" }
-        });
-        if (!res.data.success) throw new Error();
+        const res = await publicApiClient.get(PUBLIC_ENDPOINTS.CALENDAR);
+        if (!Array.isArray(res.data.events)) throw new Error();
 
         const sorted = res.data.events
+          .filter((e) => !e.recurring && e.date >= today)
           .sort((a, b) => new Date(a.date) - new Date(b.date))
           .slice(0, 3)
           .map((e) => ({
@@ -254,26 +244,36 @@ const videos = [...(live ? [live] : []), ...sermons.filter((s) => s.id !== live?
   }, []);
 
   return (
-    <div className="home">
+    <div className="home-page">
       {/* ===== Info strip ===== */}
-      <Reveal as="section" id="info" className="info-strip">
-        {INFO.map((i) => (
-          <div className="info-strip__item" key={i.title}>
-            <span className="info-strip__icon">{i.icon}</span>
-            <div>
-              <strong>{i.title}</strong>
-              <small>{i.text}</small>
+      <Reveal as="section" id="info" className="home-info-strip">
+        {INFO.map((i) => {
+          const Icon = i.icon;
+          return (
+            <div className="home-info-strip__item" key={i.title}>
+              <span className="home-info-strip__icon">
+                <Icon size={22} strokeWidth={2} aria-hidden="true" />
+              </span>
+              <div>
+                <strong>{i.title}</strong>
+                <small>{i.text}</small>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </Reveal>
 
       {/* ===== Intro ===== */}
-      <section className="intro">
-        <Reveal as="img" className="intro__img intro__img--left reveal--left" src={IMG.intro1} alt="Members in conversation" />
-        <Reveal as="img" className="intro__img intro__img--right reveal--right" src={IMG.intro2} alt="Open Bible" />
+      <section className="home-intro">
+        <Reveal
+          as="img"
+          className="home-intro__img home-intro__img--left home-reveal--left"
+          src={IMG.intro1}
+          alt="Members in conversation"
+        />
+        <Reveal as="img" className="home-intro__img home-intro__img--right home-reveal--right" src={IMG.intro2} alt="Open Bible" />
 
-        <Reveal className="intro__text">
+        <Reveal className="home-intro__text">
           <h2>Let's Grow in Faith Together</h2>
           <p>
             Gilgal AG is a Spirit-filled community in the heart of Bangalore, where you can experience the power of God's love. Join us on a
@@ -282,33 +282,33 @@ const videos = [...(live ? [live] : []), ...sermons.filter((s) => s.id !== live?
           </p>
         </Reveal>
 
-        <div className="intro__cards">
+        <div className="home-intro__cards">
           {QUICK_CARDS.map(({ img, title }, i) => (
-            <Reveal as="a" href="#" key={title} delay={i * 120} className="quick-link">
+            <Reveal as="a" href="#" key={title} delay={i * 120} className="home-quick-link">
               <img src={img} alt="" />
               <span>{title}</span>
-              </Reveal>
-            ))}
-            </div>
-            </section>
+            </Reveal>
+          ))}
+        </div>
+      </section>
 
       {/* ===== Pastor message ===== */}
-      <section className="pastor">
-        <Reveal className="pastor__photo reveal--left">
+      <section className="home-pastor">
+        <Reveal className="home-pastor__photo home-reveal--left">
           <img src={IMG.pastor} alt="Pr. Denny Sam" />
         </Reveal>
-        <Reveal className="pastor__text reveal--right" delay={150}>
+        <Reveal className="home-pastor__text home-reveal--right" delay={150}>
           <h2>
             Message from
             <br />
             Our Pastor
           </h2>
           <p>
-            Welcome to Gilgal AG! 
+            Welcome to Gilgal AG!
             <br />
-            I'm so glad you're here visiting our website. Whether you're searching for a church home, or simply
-            curious, I believe it's not by accident that you've landed here. We opened our home in Bangalore as a place of worship in 1996.
-            Since then, the Holy Spirit has faithfully led us in establishing Gilgal AG Church.
+            I'm so glad you're here visiting our website. Whether you're searching for a church home, or simply curious, I believe it's not
+            by accident that you've landed here. We opened our home in Bangalore as a place of worship in 1996. Since then, the Holy Spirit
+            has faithfully led us in establishing Gilgal AG Church.
           </p>
           <p>
             What began with just five believers baptized in November 1996 has grown steadily over the years. Today, we gather every Sunday
@@ -316,18 +316,18 @@ const videos = [...(live ? [live] : []), ...sermons.filter((s) => s.id !== live?
             Christ and to build a community where everyone feels welcomed and loved as they grow in their faith. We believe God is moving
             powerfully today, and we would love for you to join us on this journey.
           </p>
-          <p className="pastor__name">Pr. Denny Sam</p>
+          <p className="home-pastor__name">Pr. Denny Sam</p>
         </Reveal>
       </section>
 
       {/* ===== What we stand for ===== */}
-      <section className="section">
-        <Reveal as="h2" className="section__title">
+      <section className="home-section">
+        <Reveal as="h2" className="home-section__title">
           What we Stand for
         </Reveal>
-        <div className="grid grid--3">
+        <div className="home-grid home-grid--3">
           {BELIEFS.map((b, i) => (
-            <Reveal key={b.title} delay={i * 120} className={`belief-card tone-${b.tone}`}>
+            <Reveal key={b.title} delay={i * 120} className={`home-belief-card home-tone-${b.tone}`}>
               <h3>{b.title}</h3>
               <p>{b.text}</p>
             </Reveal>
@@ -336,57 +336,58 @@ const videos = [...(live ? [live] : []), ...sermons.filter((s) => s.id !== live?
       </section>
 
       {/* ===== What to expect ===== */}
-      <section className="expect">
-        <Reveal as="h2" className="section__title">
+      <section className="home-expect">
+        <Reveal as="h2" className="home-section__title">
           What to Expect
         </Reveal>
-        <div className="grid grid--3">
-          {EXPECT.map(({ icon: Icon, text }, i) => (
-            <Reveal key={i} delay={i * 120} className="expect__item">
-              <span className="expect__icon">
-                <Icon aria-hidden="true" />
+        <div className="home-grid home-grid--3">
+          {EXPECT.map((e, i) => {
+            const Icon = e.icon;
+            return (
+              <Reveal key={i} delay={i * 120} className="home-expect__item">
+                <span className="home-expect__icon">
+                  <Icon size={34} strokeWidth={2} aria-hidden="true" />
                 </span>
-                <p>{text}</p>
+                <p>{e.text}</p>
+              </Reveal>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ===== Sermons ===== */}
+      <section className="home-section">
+        <Reveal as="h2" className="home-section__title">
+          Watch our latest Sermons
+        </Reveal>
+
+        {status === "error" && !live && <p className="home-sermons__message">Sermons are unavailable right now. Please check back soon.</p>}
+
+        <div className="home-grid home-grid--3">
+          {status === "loading" && videos.length === 0
+            ? [0, 1, 2].map((i) => <div key={i} className="vc-skeleton" />)
+            : videos.map((v, i) => (
+                <Reveal key={v.id} delay={i * 120}>
+                  <VideoCard video={v} />
                 </Reveal>
               ))}
         </div>
       </section>
 
-      {/* ===== Sermons ===== */}
-<section className="section">
-  <Reveal as="h2" className="section__title">Watch our latest Sermons</Reveal>
-
-  {status === "error" && !live && (
-    <p className="home-sermons__message">Sermons are unavailable right now. Please check back soon.</p>
-  )}
-
-  <div className="grid grid--3">
-    {status === "loading" && videos.length === 0
-      ? [0, 1, 2].map((i) => <div key={i} className="vc-skeleton" />)
-      : videos.map((v, i) => (
-          <Reveal key={v.id} delay={i * 120}>
-            <VideoCard video={v} />
-          </Reveal>
-        ))}
-  </div>
-</section>
-
-    
-
       {/* ===== Countdown ===== */}
-      <section className="section countdown">
-        <Reveal as="h2" className="section__title">
+      <section className="home-section home-countdown">
+        <Reveal as="h2" className="home-section__title">
           Don't miss the next Service
         </Reveal>
-        <Reveal className="countdown__row reveal--zoom" role="timer" aria-live="off">
+        <Reveal className="home-countdown__row home-reveal--zoom" role="timer" aria-live="off">
           {[
             ["DAYS", time.days],
             ["HRS", time.hours],
             ["MINS", time.mins],
             ["SECS", time.secs]
           ].map(([label, value], i) => (
-            <div className="countdown__unit" key={label}>
-              {i > 0 && <span className="countdown__colon">:</span>}
+            <div className="home-countdown__unit" key={label}>
+              {i > 0 && <span className="home-countdown__colon">:</span>}
               <div>
                 <strong>{pad(value)}</strong>
                 <small>{label}</small>
@@ -397,38 +398,42 @@ const videos = [...(live ? [live] : []), ...sermons.filter((s) => s.id !== live?
       </section>
 
       {/* ===== Upcoming events ===== */}
-      <section className="events">
-        <Reveal className="events__intro reveal--left">
+      <section className="home-events">
+        <Reveal className="home-events__intro home-reveal--left">
           <h2>Upcoming Events</h2>
           <p>Mark your calenders</p>
-          <a href="/events" className="btn btn--gold btn--small">
+          <a href="/events" className="home-btn home-btn--gold home-btn--small">
             VIEW ALL EVENTS →
           </a>
         </Reveal>
-        <div className="events__list">
-          <div className="events__list">
-            {eventsLoading ? (
-              <p style={{ fontSize: "0.85rem" }}>Loading events...</p>
-            ) : events.length === 0 ? (
-              <p style={{ fontSize: "0.85rem" }}>No upcoming events.</p>
-            ) : (
-              events.map((e, i) => (
-                <Reveal key={e.title} delay={i * 120} className="event-card">
-                  <div className="event-card__img">{e.img ? <img src={e.img} alt={e.title} /> : <div className="event-card__empty" />}</div>
-                  <small className="event-card__date">{e.date}</small>
+        <div className="home-events__list">
+          {eventsLoading ? (
+            <p className="home-events__empty">Loading events...</p>
+          ) : (
+            <>
+              {events.map((e, i) => (
+                <Reveal key={e.title} delay={i * 120} className="home-event-card">
+                  <div className="home-event-card__img">
+                    {e.img ? <img src={e.img} alt={e.title} /> : <div className="home-event-card__empty" />}
+                  </div>
+                  <small className="home-event-card__date">{e.date}</small>
                   <h3>{e.title}</h3>
                   <p>{e.text}</p>
-                  <a href="/events" className="event-card__link">
+                  <a href="/events" className="home-event-card__link">
                     VIEW DETAILS ↗
                   </a>
                 </Reveal>
-              ))
-            )}
-          </div>
+              ))}
+              {events.length < 3 && (
+                <p className="home-events__empty" style={{ gridColumn: `span ${3 - events.length}` }}>
+                  {events.length === 0 ? "No upcoming events." : "No further upcoming events."}
+                </p>
+              )}
+            </>
+          )}
         </div>
       </section>
-<WhatsAppButton />
-      
+      <WhatsAppButton />
     </div>
   );
 }

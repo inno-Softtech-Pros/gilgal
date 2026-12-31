@@ -2,10 +2,8 @@
 import { useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "../header/header";
-import Footer from "../footer/footer";
-
 import Banner from "../banner/banner";
-
+import Footer from "../footer/footer";
 import "./layout.css";
 
 export default function Layout() {
@@ -18,7 +16,7 @@ export default function Layout() {
       <Header {...header} />
       <Banner key={location.pathname}>{banner}</Banner>
 
-      <main className="layout-content">
+      <main className="layout-section">
         <Outlet context={{ setHeader, setBanner }} />
       </main>
 
